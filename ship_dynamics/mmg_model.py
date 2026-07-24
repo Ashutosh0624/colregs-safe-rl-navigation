@@ -308,3 +308,77 @@ class MMGModel:
                             +DELTA_MAX)
 
         return float(delta_new)
+
+    def equations_of_motion(self,
+                             state: ShipState,
+                             XH: float, YH: float, NH: float,
+                             XP: float,
+                             XR: float, YR: float, NR: float
+                             ) -> tuple:
+        """
+        Compute accelerations from Newton's equations of motion.
+
+        3-DOF nonlinear equations (non-dimensional form):
+            (m + mx)*u_dot = X + m*v*r + m*xG*r²
+            (m + my)*v_dot + m*xG*r_dot = Y - m*u*r
+            (Izz+Jzz)*r_dot + m*xG*v_dot = N - m*xG*u*r
+
+        Sway and yaw are coupled — solved simultaneously
+        using matrix inversion.
+
+        Reference: Rohit et al. (2023) — Equations (3), (4)
+
+        Args:
+            state : Current ShipState
+            XH, YH, NH : Hull forces and moment
+            XP         : Propeller thrust
+            XR, YR, NR : Rudder forces and moment
+
+        Returns:
+            u_dot : Surge acceleration
+            v_dot : Sway acceleration
+            r_dot : Yaw angular acceleration
+        """
+        # ── Total external forces ─────────────────────────────
+        # Equation (5) — Rohit et al. 2023
+        X = XH + XP + XR   # Total surge force
+        Y = YH + YR         # Total sway force
+        N = NH + NR         # Total yaw moment
+
+        # ── Surge acceleration ────────────────────────────────
+        # Decoupled — solve directly
+        # (m + mx)*u_dot = X + m*v*r + m*xG*r²
+        u_dot = (X
+                 + m * state.v * state.r
+                 + m * xG * state.r**2) / (m + mx)
+
+        # ── Sway + Yaw — Coupled system ───────────────────────
+        # (m + my)*v_dot + m*xG*r_dot = Y - m*u*r
+        # m*xG*v_dot + (Izz+Jzz)*r_dot = N - m*xG*u*r
+        #
+        # Matrix form: A * [v_dot, r_dot]^T = b
+        #
+        # A = [[m+my,    m*xG  ],
+        #      [m*xG,  Izz+Jzz]]
+        #
+        # b = [Y - m*u*r,
+        #      N - m*xG*u*r]
+
+        # Mass matrix A
+        A = np.array([
+            [m + my,       m * xG      ],
+            [m * xG,   Izz + Jzz       ]
+        ])
+
+        # Right hand side b
+        b = np.array([
+            Y - m * state.u * state.r,
+            N - m * xG * state.u * state.r
+        ])
+
+        # Solve: [v_dot, r_dot] = A_inv * b
+        solution = np.linalg.solve(A, b)
+        v_dot = solution[0]
+        r_dot = solution[1]
+
+        return float(u_dot), float(v_dot), float(r_dot)
