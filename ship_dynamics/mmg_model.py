@@ -25,6 +25,7 @@ Date:   24th July 2026
 
 
 import numpy as np
+from scipy.integrate import solve_ivp
 from ship_dynamics.constants import (
     # Mass terms — Table 3
     m, mx, my, Jzz, Izz, xG,
@@ -566,29 +567,70 @@ class MMGModel:
              delta_c: float,
              dt: float = DT) -> ShipState:
         """
-        Main simulation step — advance ship by one time step.
+        Main simulation step using implicit Radau solver.
+        Radau = implicit method — stable for stiff ship dynamics.
+        Same category as Rohit et al. 'Runge-Kutta implicit solver'.
 
-        This is the primary interface for the RL environment.
-        Combines rudder dynamics and RK4 integration.
-
-        Usage:
-            model = MMGModel()
-            state = ShipState()
-            next_state = model.step(state, delta_c=10.0)
+        Reference: Rohit et al. (2023) — Section 2
 
         Args:
             state   : Current ShipState
             delta_c : Commanded rudder angle (degrees)
-                      Clipped to [-35, +35] automatically
             dt      : Time step (non-dim, default=DT=0.3)
 
         Returns:
             next_state : Updated ShipState after dt
         """
-        # ── Clip commanded rudder ──────────────────────────────
         delta_c = float(np.clip(delta_c, -DELTA_MAX, DELTA_MAX))
 
-        # ── RK4 integration ────────────────────────────────────
-        # No artificial clipping — let physics run
-        # Only protection: u >= 0 (inside rk4_step)
-        return self.rk4_step(state, delta_c, dt)
+        # ── Initial state vector ──────────────────────────────
+        y0 = np.array([
+            state.u, state.v, state.r,
+            state.x, state.y, state.psi
+        ])
+
+        def ode_func(t, y):
+            """ODE function for scipy Radau solver."""
+            s = ShipState(
+                u=max(float(y[0]), 0.0),
+                v=float(y[1]),
+                r=float(y[2]),
+                x=float(y[3]),
+                y=float(y[4]),
+                psi=float(y[5]),
+                delta=state.delta
+            )
+            return self._compute_derivatives(s, delta_c)
+
+        # ── Implicit Radau integration ────────────────────────
+        sol = solve_ivp(
+            ode_func,
+            t_span=(0.0, dt),
+            y0=y0,
+            method='Radau',
+            rtol=1e-4,
+            atol=1e-6,
+            dense_output=False
+        )
+
+        y_new = sol.y[:, -1]
+
+        # ── Update rudder separately ──────────────────────────
+        delta_new = self.rudder_dynamics(state.delta, delta_c, dt)
+
+        # ── Normalize heading ─────────────────────────────────
+        psi_new = np.arctan2(np.sin(y_new[5]), np.cos(y_new[5]))
+
+        return ShipState(
+            u=max(float(y_new[0]), 0.3),  # minimum 10% design speed
+            v=float(y_new[1]),
+            r=float(y_new[2]),
+            x=float(y_new[3]),
+            y=float(y_new[4]),
+            psi=float(psi_new),
+            delta=float(delta_new)
+        )
+
+
+
+    
