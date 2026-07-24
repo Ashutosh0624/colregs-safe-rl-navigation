@@ -257,3 +257,54 @@ class MMGModel:
         NR = -lever_arm * FN * np.cos(delta_rad)
 
         return XR, YR, NR
+
+    def rudder_dynamics(self,
+                        delta: float,
+                        delta_c: float,
+                        dt: float = DT) -> float:
+        """
+        Compute actual rudder angle after applying dynamics.
+
+        Rudder cannot change instantaneously — governed by
+        first-order system with rate limiting.
+
+        First-order equation:
+            TR * d(delta)/dt + delta = delta_c
+
+        Discrete form:
+            delta_dot = (delta_c - delta) / TR
+            delta_dot = clip(delta_dot, -max_rate, +max_rate)
+            delta_new = delta + delta_dot * dt
+
+        Reference: Rohit et al. (2023) — Equations (14), (15)
+
+        Args:
+            delta   : Current actual rudder angle (degrees)
+            delta_c : Commanded rudder angle (degrees)
+            dt      : Time step (non-dim, default=DT=0.3)
+
+        Returns:
+            delta_new : Updated actual rudder angle (degrees)
+        """
+        # ── Commanded rate of change ──────────────────────────
+        # How fast rudder WANTS to move
+        delta_dot = (delta_c - delta) / TR
+
+        # ── Rate limiting ─────────────────────────────────────
+        # Rudder cannot move faster than DELTA_DOT_MAX
+        # Equation (15) — Rohit et al. 2023
+        delta_dot = np.clip(delta_dot,
+                            -DELTA_DOT_MAX,
+                            +DELTA_DOT_MAX)
+
+        # ── Integrate ─────────────────────────────────────────
+        # Euler integration — simple, sufficient for rudder
+        delta_new = delta + delta_dot * dt
+
+        # ── Angle limiting ────────────────────────────────────
+        # Physical rudder cannot exceed ±35 degrees
+        delta_new = np.clip(delta_new,
+                            -DELTA_MAX,
+                            +DELTA_MAX)
+
+        return float(delta_new)
