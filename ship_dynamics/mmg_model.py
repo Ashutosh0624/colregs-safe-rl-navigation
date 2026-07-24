@@ -382,3 +382,131 @@ class MMGModel:
         r_dot = solution[1]
 
         return float(u_dot), float(v_dot), float(r_dot)
+
+    def _compute_derivatives(self,
+                              state: ShipState,
+                              delta_c: float) -> np.ndarray:
+        """
+        Compute state derivatives at given state.
+
+        Internal helper for RK4 integration.
+        Computes [u_dot, v_dot, r_dot, x_dot, y_dot, psi_dot]
+
+        Args:
+            state   : Current ship state
+            delta_c : Commanded rudder angle (degrees)
+
+        Returns:
+            derivatives : np.ndarray shape (6,)
+                         [u_dot, v_dot, r_dot,
+                          x_dot, y_dot, psi_dot]
+        """
+        # ── Forces ───────────────────────────────────────────
+        XH, YH, NH = self.hull_forces(state.u, state.v, state.r)
+        XP          = self.propeller_force(state.u)
+        XR, YR, NR  = self.rudder_forces(
+            state.u, state.v, state.r, state.delta
+        )
+
+        # ── Accelerations ─────────────────────────────────────
+        u_dot, v_dot, r_dot = self.equations_of_motion(
+            state, XH, YH, NH, XP, XR, YR, NR
+        )
+
+        # ── Kinematics — BCS to GCS ───────────────────────────
+        # Position update in global coordinate system
+        # Equation (1) — Rohit et al. 2023
+        # [x_dot]   [cos(psi)  -sin(psi)] [u]
+        # [y_dot] = [sin(psi)   cos(psi)] [v]
+        x_dot   = (state.u * np.cos(state.psi)
+                 - state.v * np.sin(state.psi))
+        y_dot   = (state.u * np.sin(state.psi)
+                 + state.v * np.cos(state.psi))
+        psi_dot = state.r
+
+        return np.array([
+            u_dot, v_dot, r_dot,
+            x_dot, y_dot, psi_dot
+        ])
+
+    def rk4_step(self,
+                 state: ShipState,
+                 delta_c: float,
+                 dt: float = DT) -> ShipState:
+        """
+        Advance ship state by one time step using RK4.
+
+        Runge-Kutta 4th order integration — more accurate
+        than Euler method. Uses 4 intermediate evaluations.
+
+        Reference: Rohit et al. (2023) — Section 2
+                   (implicit in 'Runge-Kutta implicit solver')
+
+        Args:
+            state   : Current ship state
+            delta_c : Commanded rudder angle (degrees)
+            dt      : Time step (non-dim, default=DT=0.3)
+
+        Returns:
+            next_state : Updated ShipState after dt
+        """
+        # ── State as array for arithmetic ────────────────────
+        # [u, v, r, x, y, psi] — 6 elements
+        # Note: delta handled separately via rudder_dynamics
+        s = np.array([
+            state.u, state.v, state.r,
+            state.x, state.y, state.psi
+        ])
+
+        def make_state(arr, delta):
+            """Helper — create ShipState from array + delta."""
+            return ShipState(
+                u=arr[0], v=arr[1], r=arr[2],
+                x=arr[3], y=arr[4], psi=arr[5],
+                delta=delta
+            )
+
+        # ── RK4 Four Stages ───────────────────────────────────
+        # k1 — derivative at current state
+        k1 = self._compute_derivatives(state, delta_c)
+
+        # k2 — derivative at midpoint using k1
+        s2 = s + 0.5 * dt * k1
+        k2 = self._compute_derivatives(
+            make_state(s2, state.delta), delta_c
+        )
+
+        # k3 — derivative at midpoint using k2
+        s3 = s + 0.5 * dt * k2
+        k3 = self._compute_derivatives(
+            make_state(s3, state.delta), delta_c
+        )
+
+        # k4 — derivative at endpoint using k3
+        s4 = s + dt * k3
+        k4 = self._compute_derivatives(
+            make_state(s4, state.delta), delta_c
+        )
+
+        # ── Weighted Average ──────────────────────────────────
+        # RK4 formula: (k1 + 2*k2 + 2*k3 + k4) / 6
+        s_new = s + (dt / 6.0) * (k1 + 2*k2 + 2*k3 + k4)
+
+        # ── Update Rudder via Dynamics ────────────────────────
+        # Separate from RK4 — first order system
+        delta_new = self.rudder_dynamics(state.delta, delta_c, dt)
+
+        # ── Normalize heading angle ───────────────────────────
+        # Keep psi in [-pi, pi]
+        psi_new = s_new[5]
+        psi_new = np.arctan2(np.sin(psi_new), np.cos(psi_new))
+
+        return ShipState(
+            u=float(s_new[0]),
+            v=float(s_new[1]),
+            r=float(s_new[2]),
+            x=float(s_new[3]),
+            y=float(s_new[4]),
+            psi=float(psi_new),
+            delta=float(delta_new)
+        )
