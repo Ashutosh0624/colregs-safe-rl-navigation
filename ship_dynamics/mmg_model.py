@@ -133,3 +133,43 @@ class MMGModel:
             + Nrrr  * r**3)
 
         return XH, YH, NH
+
+    def propeller_force(self,
+                        u: float) -> float:
+        """
+        Compute propeller thrust force in surge direction.
+
+        Propeller provides forward thrust only.
+        No direct sway or yaw contribution.
+
+        Reference: Rohit et al. (2023) — Equations (7), (8), (9)
+                   Table 5 — Propeller parameters
+
+        Args:
+            u : Surge velocity (non-dim)
+
+        Returns:
+            XP : Propeller surge thrust (non-dim, positive)
+        """
+        # ── Advance Coefficient J ────────────────────────────
+        # Ratio of ship speed to propeller tip speed
+        # Measures how efficiently propeller works
+        # J = 0 → maximum thrust (ship stationary)
+        # J → large → efficiency decreases
+        J = u * (1.0 - w) / (n * Dp)
+
+        # ── Thrust Coefficient KT ────────────────────────────
+        # Quadratic fit to propeller open water curve
+        # KT decreases as J increases
+        # Reference: Rohit et al. (2023) — Equation (8)
+        KT = a0 + a1 * J + a2 * J**2
+
+        # ── Propeller Surge Force XP ─────────────────────────
+        # Net forward thrust after accounting for:
+        # (1-t) → thrust deduction due to hull interaction
+        # Reference: Rohit et al. (2023) — Equation (7)
+        from ship_dynamics.constants import dem, L
+        XP = (2.0 * (1.0 - t) * KT * Dp**4 * n**2
+              * (L / dem))
+
+        return XP
