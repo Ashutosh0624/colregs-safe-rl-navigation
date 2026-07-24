@@ -173,3 +173,87 @@ class MMGModel:
               * (L / dem))
 
         return XP
+
+    def rudder_forces(self,
+                      u: float,
+                      v: float,
+                      r: float,
+                      delta: float) -> tuple:
+        """
+        Compute rudder hydrodynamic forces and yaw moment.
+
+        Rudder acts as an underwater wing — generates lift
+        force (FN) that steers the ship.
+
+        Reference: Rohit et al. (2023) — Equations (10)-(13)
+                   Table 6 — Rudder parameters
+
+        Args:
+            u     : Surge velocity (non-dim)
+            v     : Sway velocity (non-dim)
+            r     : Yaw rate (non-dim)
+            delta : Actual rudder angle (degrees)
+
+        Returns:
+            XR : Rudder surge force  (non-dim)
+            YR : Rudder sway force   (non-dim)
+            NR : Rudder yaw moment   (non-dim)
+        """
+        # ── Convert rudder angle to radians ──────────────────
+        delta_rad = np.radians(delta)
+
+        # ── Step 1: Flow Straightening Factor gammaR ─────────
+        # Accounts for asymmetric flow due to single propeller
+        # Starboard and port have different values
+        if delta >= 0:
+            gammaR = gammaR_stbd   # starboard rudder
+        else:
+            gammaR = gammaR_port   # port rudder
+
+        # ── Step 2: Rudder Inflow Velocities ─────────────────
+        # vR — lateral component of flow at rudder
+        # Equation (13) — Rohit et al. 2023
+        vR = gammaR * (v + r * lR)
+
+        # uR — longitudinal component of flow at rudder
+        # Propeller accelerates flow behind it
+        # Equation (13) — Rohit et al. 2023
+        J  = u * (1.0 - w) / (n * Dp)  # advance coefficient
+        KT = a0 + a1 * J + a2 * J**2   # thrust coefficient
+
+        # Propeller slipstream factor
+        # sqrt term = flow acceleration due to propeller
+        prop_term = np.sqrt(1.0 + 8.0 * KT / (np.pi * J**2 + 1e-6))
+        slipstream = eta * (1.0 + kappa * (prop_term - 1.0))**2
+
+        uR = epsilon * (1.0 - w) * np.sqrt(slipstream + (1.0 - eta))
+
+        # ── Step 3: Total Rudder Inflow Speed ────────────────
+        UR = np.sqrt(uR**2 + vR**2)
+
+        # ── Step 4: Effective Inflow Angle alpha_R ────────────
+        # Angle of attack of water flow on rudder
+        # Equation (11) — Rohit et al. 2023
+        alpha_R = delta_rad - np.arctan2(vR, uR)
+
+        # ── Step 5: Rudder Lift Gradient f_alpha ─────────────
+        # Function of rudder aspect ratio lambda
+        # Equation (12) — Rohit et al. 2023
+        f_alpha = 6.13 * lam / (2.25 + lam)
+
+        # ── Step 6: Normal Rudder Force FN ───────────────────
+        # Lift force perpendicular to inflow direction
+        # Equation (11) — Rohit et al. 2023
+        FN = AR_Ldem * f_alpha * UR**2 * np.sin(alpha_R)
+
+        # ── Step 7: Force Components ──────────────────────────
+        # Equation (10) — Rohit et al. 2023
+        XR = -(1.0 - tR) * FN * np.sin(delta_rad)
+        YR = -(1.0 + aH) * FN * np.cos(delta_rad)
+
+        # NR sign fix — lever arm is negative
+        # (xR + aH*xH) is negative → net sign correct
+        lever_arm = xR + aH * xH   # = -0.657
+        NR = -lever_arm * FN * np.cos(delta_rad)
+
+        return XR, YR, NR
