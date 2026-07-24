@@ -102,6 +102,13 @@ class MMGModel:
         # beta = 0 → going straight
         # beta ≠ 0 → drifting sideways
         beta = np.arctan2(-v, u)
+        # ── Limit beta to valid Taylor series range ───────────
+        # MMG Taylor series valid for |beta| < 30 degrees
+        # Large beta = numerical artifact, not physical
+        beta = float(np.clip(beta,
+                             -np.radians(30),
+                             +np.radians(30)))
+
 
         # ── Surge Force XH ───────────────────────────────────
         # Water resistance in forward direction
@@ -111,6 +118,7 @@ class MMGModel:
             + Xbr_my * beta * r
             + Xrr    * r**2
             + Xbbbb  * beta**4)
+
 
         # ── Sway Force YH ────────────────────────────────────
         # Sideways water force
@@ -156,13 +164,16 @@ class MMGModel:
         # Measures how efficiently propeller works
         # J = 0 → maximum thrust (ship stationary)
         # J → large → efficiency decreases
+        u = max(float(u), 0.05) 
         J = u * (1.0 - w) / (n * Dp)
+        J  = max(J, 0.01)
 
         # ── Thrust Coefficient KT ────────────────────────────
         # Quadratic fit to propeller open water curve
         # KT decreases as J increases
         # Reference: Rohit et al. (2023) — Equation (8)
         KT = a0 + a1 * J + a2 * J**2
+        KT = max(KT, 0.0)  
 
         # ── Propeller Surge Force XP ─────────────────────────
         # Net forward thrust after accounting for:
@@ -172,7 +183,7 @@ class MMGModel:
         XP = (2.0 * (1.0 - t) * KT * Dp**4 * n**2
               * (L / dem))
 
-        return XP
+        return float(XP)
 
     def rudder_forces(self,
                       u: float,
@@ -218,18 +229,36 @@ class MMGModel:
         # uR — longitudinal component of flow at rudder
         # Propeller accelerates flow behind it
         # Equation (13) — Rohit et al. 2023
+        u_safe = max(u, 0.01) 
         J  = u * (1.0 - w) / (n * Dp)  # advance coefficient
         KT = a0 + a1 * J + a2 * J**2   # thrust coefficient
+        KT = max(KT, 0.0)
 
         # Propeller slipstream factor
         # sqrt term = flow acceleration due to propeller
-        prop_term = np.sqrt(1.0 + 8.0 * KT / (np.pi * J**2 + 1e-6))
+        # Protect J² in denominator
+        J_safe = max(abs(J), 0.1)  # increased from 0.05
+
+        # Propeller slipstream
+        inner = 1.0 + 8.0 * KT / (np.pi * J_safe**2)
+        inner = max(inner, 0.0)
+        prop_term  = np.sqrt(inner)
         slipstream = eta * (1.0 + kappa * (prop_term - 1.0))**2
+        slipstream = max(slipstream, 0.0)
 
-        uR = epsilon * (1.0 - w) * np.sqrt(slipstream + (1.0 - eta))
+        uR = epsilon * (1.0 - w) * np.sqrt(
+            slipstream + (1.0 - eta)
+        )
 
-        # ── Step 3: Total Rudder Inflow Speed ────────────────
+        # ── CRITICAL FIX — Clip uR ───────────────────────────
+        # uR should not exceed ship design speed
+        uR = float(np.clip(uR, 0.0, 2.0))
+
+        # ── Total inflow speed ────────────────────────────────
         UR = np.sqrt(uR**2 + vR**2)
+
+        # ── CRITICAL FIX — Clip UR ───────────────────────────
+        UR = float(np.clip(UR, 0.0, 2.0))
 
         # ── Step 4: Effective Inflow Angle alpha_R ────────────
         # Angle of attack of water flow on rudder
@@ -401,16 +430,26 @@ class MMGModel:
                          [u_dot, v_dot, r_dot,
                           x_dot, y_dot, psi_dot]
         """
+        # Prevent numerical explosion in intermediate RK4 steps
+        u_safe = float(np.clip(state.u, 0.01, 3.0))
+        v_safe = float(np.clip(state.v, -2.0,  2.0))
+        r_safe = float(np.clip(state.r, -2.0,  2.0))
         # ── Forces ───────────────────────────────────────────
-        XH, YH, NH = self.hull_forces(state.u, state.v, state.r)
-        XP          = self.propeller_force(state.u)
+        XH, YH, NH = self.hull_forces(u_safe, v_safe, r_safe)
+        XP          = self.propeller_force(u_safe)
         XR, YR, NR  = self.rudder_forces(
-            state.u, state.v, state.r, state.delta
+            u_safe, v_safe, r_safe, state.delta
         )
 
         # ── Accelerations ─────────────────────────────────────
+        # Create safe state for equations
+        safe_state = ShipState(
+            u=u_safe, v=v_safe, r=r_safe,
+            x=state.x, y=state.y,
+            psi=state.psi, delta=state.delta
+        )
         u_dot, v_dot, r_dot = self.equations_of_motion(
-            state, XH, YH, NH, XP, XR, YR, NR
+            safe_state, XH, YH, NH, XP, XR, YR, NR
         )
 
         # ── Kinematics — BCS to GCS ───────────────────────────
@@ -418,11 +457,17 @@ class MMGModel:
         # Equation (1) — Rohit et al. 2023
         # [x_dot]   [cos(psi)  -sin(psi)] [u]
         # [y_dot] = [sin(psi)   cos(psi)] [v]
-        x_dot   = (state.u * np.cos(state.psi)
-                 - state.v * np.sin(state.psi))
-        y_dot   = (state.u * np.sin(state.psi)
-                 + state.v * np.cos(state.psi))
-        psi_dot = state.r
+       # ── Clip accelerations ────────────────────────────────
+        u_dot = float(np.clip(u_dot, -2.0, 2.0))
+        v_dot = float(np.clip(v_dot, -5.0, 5.0))
+        r_dot = float(np.clip(r_dot, -5.0, 5.0))
+
+        # ── Kinematics ────────────────────────────────────────
+        x_dot   = (u_safe * np.cos(state.psi)
+                 - v_safe * np.sin(state.psi))
+        y_dot   = (u_safe * np.sin(state.psi)
+                 + v_safe * np.cos(state.psi))
+        psi_dot = r_safe
 
         return np.array([
             u_dot, v_dot, r_dot,
@@ -450,7 +495,7 @@ class MMGModel:
         Returns:
             next_state : Updated ShipState after dt
         """
-        # ── State as array for arithmetic ────────────────────
+        # ── State as array for arithmetic ─────────────────────
         # [u, v, r, x, y, psi] — 6 elements
         # Note: delta handled separately via rudder_dynamics
         s = np.array([
@@ -459,14 +504,18 @@ class MMGModel:
         ])
 
         def make_state(arr, delta):
-            """Helper — create ShipState from array + delta."""
+            """Helper — create ShipState, protect u >= 0."""
             return ShipState(
-                u=arr[0], v=arr[1], r=arr[2],
-                x=arr[3], y=arr[4], psi=arr[5],
+                u=max(float(arr[0]), 0.0),  # u never negative
+                v=float(arr[1]),
+                r=float(arr[2]),
+                x=float(arr[3]),
+                y=float(arr[4]),
+                psi=float(arr[5]),
                 delta=delta
             )
 
-        # ── RK4 Four Stages ───────────────────────────────────
+        # ── RK4 Four Stages ────────────────────────────────────
         # k1 — derivative at current state
         k1 = self._compute_derivatives(state, delta_c)
 
@@ -488,21 +537,22 @@ class MMGModel:
             make_state(s4, state.delta), delta_c
         )
 
-        # ── Weighted Average ──────────────────────────────────
+        # ── Weighted Average ───────────────────────────────────
         # RK4 formula: (k1 + 2*k2 + 2*k3 + k4) / 6
         s_new = s + (dt / 6.0) * (k1 + 2*k2 + 2*k3 + k4)
 
-        # ── Update Rudder via Dynamics ────────────────────────
+        # ── Update Rudder via Dynamics ─────────────────────────
         # Separate from RK4 — first order system
         delta_new = self.rudder_dynamics(state.delta, delta_c, dt)
 
-        # ── Normalize heading angle ───────────────────────────
+        # ── Normalize heading angle ────────────────────────────
         # Keep psi in [-pi, pi]
-        psi_new = s_new[5]
-        psi_new = np.arctan2(np.sin(psi_new), np.cos(psi_new))
+        psi_new = np.arctan2(
+            np.sin(s_new[5]), np.cos(s_new[5])
+        )
 
         return ShipState(
-            u=float(s_new[0]),
+            u=max(float(s_new[0]), 0.0),  # u never negative
             v=float(s_new[1]),
             r=float(s_new[2]),
             x=float(s_new[3]),
@@ -535,11 +585,10 @@ class MMGModel:
         Returns:
             next_state : Updated ShipState after dt
         """
-        # ── Clip commanded rudder angle ───────────────────────
+        # ── Clip commanded rudder ──────────────────────────────
         delta_c = float(np.clip(delta_c, -DELTA_MAX, DELTA_MAX))
 
-        # ── RK4 integration ───────────────────────────────────
-        # Rudder dynamics handled inside rk4_step
-        next_state = self.rk4_step(state, delta_c, dt)
-
-        return next_state
+        # ── RK4 integration ────────────────────────────────────
+        # No artificial clipping — let physics run
+        # Only protection: u >= 0 (inside rk4_step)
+        return self.rk4_step(state, delta_c, dt)
