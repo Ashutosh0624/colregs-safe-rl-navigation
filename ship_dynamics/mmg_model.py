@@ -510,3 +510,36 @@ class MMGModel:
             psi=float(psi_new),
             delta=float(delta_new)
         )
+
+    def step(self,
+             state: ShipState,
+             delta_c: float,
+             dt: float = DT) -> ShipState:
+        """
+        Main simulation step — advance ship by one time step.
+
+        This is the primary interface for the RL environment.
+        Combines rudder dynamics and RK4 integration.
+
+        Usage:
+            model = MMGModel()
+            state = ShipState()
+            next_state = model.step(state, delta_c=10.0)
+
+        Args:
+            state   : Current ShipState
+            delta_c : Commanded rudder angle (degrees)
+                      Clipped to [-35, +35] automatically
+            dt      : Time step (non-dim, default=DT=0.3)
+
+        Returns:
+            next_state : Updated ShipState after dt
+        """
+        # ── Clip commanded rudder angle ───────────────────────
+        delta_c = float(np.clip(delta_c, -DELTA_MAX, DELTA_MAX))
+
+        # ── RK4 integration ───────────────────────────────────
+        # Rudder dynamics handled inside rk4_step
+        next_state = self.rk4_step(state, delta_c, dt)
+
+        return next_state
