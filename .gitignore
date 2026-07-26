@@ -17,3 +17,7 @@ models/
 *.zip
 .idea/
 .vscode/
+# Training results — not tracked
+results/logs/
+results/tensorboard/
+results/models/
