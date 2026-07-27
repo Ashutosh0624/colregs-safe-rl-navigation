@@ -219,8 +219,7 @@ while True:
 ## Author
 
 **Ashutosh Kumar Tiwari**  
-Engineer II — Safran Electronics & Defense, Bangalore  
-MSc Electronics Engineering — University of Leicester  
+MSc Advanced Electrical and Electronics Engineering — University of Leicester  
 
 *Research: Safety-Verified Embedded AI for Autonomous Systems*
 
