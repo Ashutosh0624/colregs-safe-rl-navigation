@@ -146,7 +146,18 @@ pip install -r requirements.txt
 
 ---
 
-## Usage
+## 🎥 Live Demo
+
+> Real-time COLREGS Ship Navigation HMI — PPO agent + Z3 SMT Safety Verified
+
+[![Watch Demo](https://img.shields.io/badge/▶%20Watch%20Demo-GitHub-blue?style=for-the-badge)](https://github.com/Ashutosh0624/colregs-safe-rl-navigation/issues/2)
+
+**Demo shows:**
+- Real-time ship navigation on 2D map
+- COLREGS situation detection (HEAD_ON, CROSSING, OVERTAKING)
+- Z3 SMT safety verifier — 2.02ms overhead
+- Ship trail, intruder vessel, waypoint tracking
+- Success rate: 75%+ live
 
 ### Train PPO Agent
 
