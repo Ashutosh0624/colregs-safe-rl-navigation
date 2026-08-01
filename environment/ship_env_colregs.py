@@ -34,6 +34,7 @@ from ship_dynamics.mmg_model import MMGModel
 from ship_dynamics.ship_state import ShipState
 from ship_dynamics.constants import DT, DELTA_MAX
 from environment.intruder_vessel import IntruderVessel
+from safety.safety_verifier import COLREGSSafetyVerifier
 
 
 class COLREGSEnv(gym.Env):
@@ -130,6 +131,11 @@ class COLREGSEnv(gym.Env):
 
         # COLREGS tracking
         self.colregs_violations = 0
+
+        # Z3 Safety Verifier
+        self.verifier = COLREGSSafetyVerifier(verbose=False)
+        self.z3_overrides = 0
+        self.z3_overhead_ms = 0.0
         self.colregs_compliances = 0
 
     # ── RESET ─────────────────────────────────────────────────
@@ -177,16 +183,34 @@ class COLREGSEnv(gym.Env):
         """
         Execute one time step.
 
-        1. Apply rudder action → MMG simulator
-        2. Advance intruder (constant velocity)
-        3. Compute navigation errors
-        4. Check COLREGS situation
-        5. Compute reward
-        6. Check termination
+        1. Z3 verify action
+        2. Apply verified action → MMG simulator
+        3. Advance intruder (constant velocity)
+        4. Compute navigation errors
+        5. Check COLREGS situation
+        6. Compute reward
+        7. Check termination
         """
         delta_c = float(np.clip(action[0], -DELTA_MAX, DELTA_MAX))
 
-        # Advance ownship
+        # Z3 Safety Verification — BEFORE executing action
+        if self.intruder is not None:
+            situation_pre = self._get_colregs_situation()
+            bearing = self.intruder.relative_bearing_from(
+                self.state.x, self.state.y, self.state.psi)
+            d_int = self.intruder.distance_to(
+                self.state.x, self.state.y)
+            delta_c, is_safe, overhead = self.verifier.verify(
+                delta_c   = delta_c,
+                situation = situation_pre,
+                bearing   = bearing,
+                d_int     = d_int
+            )
+            self.z3_overhead_ms += overhead
+            if not is_safe:
+                self.z3_overrides += 1
+
+        # Advance ownship — with verified safe action
         self.state   = self.model.step(self.state, delta_c)
         self.n_steps += 1
 
@@ -223,9 +247,10 @@ class COLREGSEnv(gym.Env):
             'colregs_situation'  : situation,
             'colregs_violations' : self.colregs_violations,
             'colregs_compliances': self.colregs_compliances,
+            'z3_overrides'       : self.z3_overrides,
+            'z3_overhead_ms'     : self.z3_overhead_ms,
         }
         return obs, reward, terminated, truncated, info
-
     # ── NAVIGATION CALCULATIONS ───────────────────────────────
 
     def _cross_track_error(self) -> float:
