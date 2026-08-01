@@ -90,7 +90,7 @@ class ShipEnv(gym.Env):
         # Environment parameters
         self.dt       = DT           # time step (non-dimensional)
         self.max_steps = 300         # v3: 160 → 300 (more time per episode)
-        self.goal_tol  = 0.5         # goal tolerance (0.5L) — Section 4.4
+        self.goal_tol  = 0.5        # goal tolerance (0.5L) — Section 4.4
         self.min_dist  = 8.0         # min waypoint distance (8L)
         self.max_dist  = 28.0        # max waypoint distance (28L)
 
