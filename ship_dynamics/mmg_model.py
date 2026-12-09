@@ -247,7 +247,7 @@ class MMGModel:
         slipstream = eta * (1.0 + kappa * (prop_term - 1.0))**2
         slipstream = max(slipstream, 0.0)
 
-        uR = epsilon * (1.0 - w) * np.sqrt(
+        uR = u * epsilon * (1.0 - w) * np.sqrt(
             slipstream + (1.0 - eta)
         )
 
