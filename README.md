@@ -1,6 +1,7 @@
 # COLREGS-Safe RL Navigation
 
-> **PPO-based autonomous ship navigation with Z3 SMT runtime safety verification**
+> **PPO-based autonomous ship navigation with Z3 SMT runtime safety verification**  
+> Target: MDPI Journal of Marine Science and Engineering — October 31, 2026
 
 [![Python](https://img.shields.io/badge/Python-3.12-blue)](https://python.org)
 [![Gymnasium](https://img.shields.io/badge/Gymnasium-0.29-green)](https://gymnasium.farama.org)
@@ -15,8 +16,8 @@ This repository implements a **COLREGS-compliant reinforcement learning system**
 
 - **PPO** (Proximal Policy Optimization) with continuous rudder control
 - **MMG ship dynamics** (Yasukawa & Yoshimura, 2015) — KCS container ship
-- **Z3 SMT solver** for runtime safety verification
-- **Qt-QML HMI** for embedded deployment
+- **Z3 SMT solver** for runtime safety verification *(in progress)*
+- **Qt-QML HMI** for embedded deployment *(in progress)*
 
 Extends and improves upon **Rohit Deraj et al. (2023)** — NTNU/IIT Madras.
 
@@ -45,10 +46,9 @@ Extends and improves upon **Rohit Deraj et al. (2023)** — NTNU/IIT Madras.
                  │
                  ▼
 ┌─────────────────────────────────────────────────┐
-│         Z3 SMT Safety Verifier                 │
+│         Z3 SMT Safety Verifier (WIP)           │
 │   COLREGS formal specification                 │
 │   Runtime override if violation detected       │
-│   Overhead: 2.02ms | Miss rate: 0%            │
 └────────────────┬────────────────────────────────┘
                  │
                  ▼
@@ -67,27 +67,20 @@ Extends and improves upon **Rohit Deraj et al. (2023)** — NTNU/IIT Madras.
 ```
 colregs-safe-rl-navigation/
 ├── agents/
-│   ├── train_ppo.py           # PPO training script (v4)
-│   └── train_ppo_colregs.py   # Phase 2 COLREGS training
+│   └── train_ppo.py          # PPO training script (v4)
 ├── environment/
-│   ├── ship_env.py            # Gymnasium environment (v4)
-│   ├── ship_env_colregs.py    # COLREGS environment (Phase 2)
-│   └── intruder_vessel.py     # Intruder vessel model
+│   └── ship_env.py           # Gymnasium environment (v4)
 ├── ship_dynamics/
-│   ├── mmg_model.py           # MMG 3-DOF dynamics
-│   ├── ship_state.py          # Ship state dataclass
-│   └── constants.py           # KCS ship parameters (Tables 3-6)
+│   ├── mmg_model.py          # MMG 3-DOF dynamics
+│   ├── ship_state.py         # Ship state dataclass
+│   └── constants.py          # KCS ship parameters (Tables 3-6)
 ├── safety/
-│   └── safety_verifier.py     # Z3 SMT COLREGS verifier
-├── hmi/
-│   ├── main.py                # Qt-QML backend (Python)
-│   └── main.qml               # QML dashboard frontend
-├── videos/
-│   └── working_demo_mute.mp4  # Live HMI demo
+│   └── __init__.py           # Z3 verifier (in progress)
+├── hmi/                      # Qt-QML HMI (in progress)
 ├── tests/
-│   └── test_mmg.py            # MMG model unit tests
+│   └── test_mmg.py           # MMG model unit tests
 ├── results/
-│   └── figures/               # Training curves, evaluation plots
+│   └── figures/              # Training curves, evaluation plots
 └── requirements.txt
 ```
 
@@ -118,50 +111,17 @@ proximity = 3*(1-dwp) if dwp < 1.0L # proximity bonus     [0, +3]
 
 ---
 
-## Z3 SMT Safety Verifier
-
-```
-COLREGS Rules Formalized:
-    Rule 8  — Action to avoid collision
-    Rule 13 — Overtaking situation
-    Rule 14 — Head-on situation → starboard turn enforced
-    Rule 15 — Crossing situation → give-way enforced
-    Rule 16 — Give-way vessel action
-
-Performance:
-    Overhead : 2.02ms per step
-    Miss rate: 0%
-    Override : Port turn → Starboard on HEAD_ON/CROSSING
-```
-
----
-
-## 🎥 Live Demo
-
-> Real-time COLREGS Ship Navigation HMI — PPO agent + Z3 SMT Safety Verified
-
-[![Watch Demo](https://img.shields.io/badge/▶%20Watch%20Demo-GitHub-blue?style=for-the-badge)](https://github.com/Ashutosh0624/colregs-safe-rl-navigation/issues/2)
-
-**Demo shows:**
-- Real-time ship navigation on 2D map with trail
-- COLREGS situation detection (HEAD_ON, CROSSING, OVERTAKING)
-- Z3 SMT safety verifier — 2.02ms overhead, live overrides
-- Ship trail, intruder vessel, waypoint tracking
-- Compass rose, zoom controls
-- Success rate: 75%+ live
-
----
-
 ## Training Configuration (v4)
 
 ```python
+# PPO Hyperparameters
 algorithm       = PPO (Stable-Baselines3)
 policy          = MlpPolicy [64, 64]
 learning_rate   = 3e-4
 n_steps         = 2048
 batch_size      = 128
 n_epochs        = 10
-gamma           = 0.95
+gamma           = 0.95          # Rohit Table 7
 gae_lambda      = 0.95
 clip_range      = 0.2
 ent_coef        = 0.01
@@ -175,7 +135,7 @@ device          = cpu           # MlpPolicy faster on CPU
 ## Installation
 
 ```bash
-git clone https://github.com/Ashutosh0624/colregs-safe-rl-navigation.git
+git clone https://github.com/<your-username>/colregs-safe-rl-navigation.git
 cd colregs-safe-rl-navigation
 
 conda create -n marine-rl python=3.12
@@ -195,7 +155,8 @@ conda activate marine-rl
 python agents/train_ppo.py
 ```
 
-Monitor with TensorBoard:
+Training saves checkpoints every 10,000 steps to `results/models/`.  
+Monitor training with TensorBoard:
 
 ```bash
 tensorboard --logdir results/tensorboard/
@@ -220,13 +181,6 @@ while True:
         break
 ```
 
-### Launch HMI Dashboard
-
-```bash
-conda activate marine-rl
-python hmi/main.py
-```
-
 ---
 
 ## Training History
@@ -243,11 +197,10 @@ python hmi/main.py
 ## Roadmap
 
 - [x] **Phase 1**: Waypoint navigation — PPO agent (92% success rate)
-- [x] **Phase 2**: COLREGS environment — collision avoidance rules
-- [x] **Phase 3**: Z3 SMT runtime safety verifier integration
-- [x] **Phase 4**: Qt-QML embedded HMI — live demo
-- [ ] **Phase 5**: MMG model calibration (turning diameter fix)
-- [ ] **Phase 6**: Multi-vessel scenarios
+- [ ] **Phase 2**: COLREGS environment — collision avoidance rules
+- [ ] **Phase 3**: Z3 SMT runtime safety verifier integration
+- [ ] **Phase 4**: Multi-vessel scenarios
+- [ ] **Phase 5**: Qt-QML embedded HMI
 
 ---
 
@@ -266,8 +219,8 @@ python hmi/main.py
 ## Author
 
 **Ashutosh Kumar Tiwari**  
-Engineer II — Safran Engineering Services, Bangalore  
-MSc Advanced Electrical & Electronics Engineering — University of Leicester  
+Engineer II — Safran Electronics & Defense, Bangalore  
+MSc Electronics Engineering — University of Leicester  
 
 *Research: Safety-Verified Embedded AI for Autonomous Systems*
 
