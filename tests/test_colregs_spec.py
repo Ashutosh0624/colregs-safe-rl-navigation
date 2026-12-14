@@ -17,6 +17,7 @@ from ship_dynamics.ship_state import ShipState
 from ship_dynamics.constants import DT
 from environment.intruder_vessel import IntruderVessel
 from safety.safety_verifier import COLREGSSafetyVerifier
+from safety.cpa_supervisor import CPASupervisor, cpa
 
 
 def _own(psi=0.0):
@@ -123,3 +124,41 @@ def test_v0_head_on_passes_starboard_to_starboard():
     """Documents finding F1: the original encoding steers to port."""
     _, brg_at_cpa = _closed_loop_head_on('v0')
     assert brg_at_cpa > 0
+
+
+# ── C3: separation-based supervisor ───────────────────────────
+def test_cpa_geometry():
+    d, t = cpa(0, 0, 0, 1.0, 10, 0, np.pi, 0.8)     # head-on, collision course
+    assert d < 1e-6 and abs(t - 10 / 1.8) < 1e-6
+    d, t = cpa(0, 0, 0, 1.0, -5, 0, np.pi, 0.8)     # opening
+    assert t < 0
+
+
+def _closed_loop_cpa(ix, iy, ipsi, iu=0.8, steps=500):
+    v = CPASupervisor()
+    m, s = MMGModel(rudder_inflow_fix=False), _own()   # training-time plant
+    it = IntruderVessel(ix, iy, ipsi, u=iu)
+    dmin, brg_min = 99.0, 0.0
+    for _ in range(steps):
+        d = it.distance_to(s.x, s.y)
+        brg = it.relative_bearing_from(s.x, s.y, s.psi)
+        sit = v.classify(s.x, s.y, s.psi, it.x, it.y, it.psi, s.u, it.u)
+        dc, tc = cpa(s.x, s.y, s.psi, s.u, it.x, it.y, it.psi, it.u)
+        delta, _, _ = v.verify_cpa(0.0, sit, brg, d, dc, tc)
+        s = m.step(s, delta)
+        it.step(DT)
+        d = it.distance_to(s.x, s.y)
+        if d < dmin:
+            dmin, brg_min = d, it.relative_bearing_from(s.x, s.y, s.psi)
+    return dmin, brg_min
+
+
+def test_cpa_supervisor_head_on_keeps_clear_port_to_port():
+    dmin, brg = _closed_loop_cpa(12.0, 0.0, np.pi)
+    assert dmin > 0.5 and brg < 0
+
+
+def test_cpa_supervisor_give_way_crossing_keeps_clear():
+    # intruder from starboard on a collision course (meets own ship near x=6)
+    dmin, _ = _closed_loop_cpa(6.0, 6.0 * 0.8 / 1.0, -np.pi / 2)
+    assert dmin > 0.5

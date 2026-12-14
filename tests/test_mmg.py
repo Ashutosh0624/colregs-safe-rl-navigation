@@ -9,7 +9,10 @@ Date:   July 2026
 """
 
 import numpy as np
+import matplotlib
+matplotlib.use('Agg')            # tests must never open a window
 import matplotlib.pyplot as plt
+import pytest
 import sys
 import os
 
@@ -19,7 +22,7 @@ from ship_dynamics.mmg_model import MMGModel
 from ship_dynamics.ship_state import ShipState
 
 
-def test_turning_circle_starboard():
+def _turning_circle_starboard():
     """
     Starboard 35° turning circle test.
 
@@ -85,14 +88,24 @@ def test_turning_circle_starboard():
     os.makedirs('results/figures', exist_ok=True)
     plt.savefig('results/figures/turning_circle_starboard.png',
                 dpi=150)
-    plt.show()
+    plt.close()
     print('Plot saved: results/figures/turning_circle_starboard.png')
 
     return diameter
 
 
+@pytest.mark.xfail(strict=True, reason=(
+    "Known MMG discrepancy: steady 35 deg turning diameter is 1.61 L on the "
+    "corrected plant (0.44 L on the training-time plant) against 2.97 L in "
+    "Deraj et al. Fig. 2. strict=True: this fails loudly once fixed, so the "
+    "marker gets removed."))
+def test_turning_circle_starboard():
+    diameter = _turning_circle_starboard()
+    assert abs(diameter - 2.97) / 2.97 < 0.10
+
+
 if __name__ == '__main__':
-    diameter = test_turning_circle_starboard()
+    diameter = _turning_circle_starboard()
     print()
     if abs(diameter - 2.97) / 2.97 < 0.10:
         print('✅ PASS — within 10% of expected')

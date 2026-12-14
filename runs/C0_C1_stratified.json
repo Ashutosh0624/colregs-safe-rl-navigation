@@ -1,0 +1,6416 @@
+{
+ "config": {
+  "repo": ".",
+  "model": "results/models/colregs_ppo_stage2_final.zip",
+  "policy": "los",
+  "episodes": 300,
+  "lags": [
+   0
+  ],
+  "workers": 2,
+  "seed0": 20000,
+  "out": "runs/C0_C1_stratified.json",
+  "plant": "training",
+  "spec": "v0",
+  "set": "stratified",
+  "conds": null
+ },
+ "conditions": {
+  "off": {
+   "executed_turn_steps_neg_pos": {
+    "OVERTAKING": [
+     60,
+     828
+    ],
+    "HEAD_ON": [
+     25,
+     95
+    ],
+    "CROSSING": [
+     11,
+     339
+    ]
+   },
+   "executed_turn_steps_neg_pos_v0labels": {
+    "OVERTAKING": [
+     60,
+     828
+    ],
+    "HEAD_ON": [
+     25,
+     95
+    ],
+    "CROSSING": [
+     11,
+     339
+    ]
+   },
+   "episodes": 300,
+   "success": 142,
+   "success_rate": 0.47333333333333333,
+   "success_ci95": [
+    0.41752799159808596,
+    0.5298129913351266
+   ],
+   "collisions": 60,
+   "collision_rate": 0.2,
+   "collision_ci95": [
+    0.15865617190196185,
+    0.24892988609667954
+   ],
+   "collision_upper95": 0.24180637257486587,
+   "near_miss_lt2L": 220,
+   "near_miss_rate": 0.7333333333333333,
+   "min_sep_median": 1.1476974469112489,
+   "verifier_checks": 5369,
+   "would_block_steps": 2193,
+   "blocked_steps": 0,
+   "overhead_ms_mean": 1.7411023790281648,
+   "overhead_ms_p99": 3.2280210800035944,
+   "by_first_encounter": {
+    "CROSSING": {
+     "n": 117,
+     "collisions": 39,
+     "success": 37
+    },
+    "HEAD_ON": {
+     "n": 64,
+     "collisions": 18,
+     "success": 27
+    },
+    "NONE": {
+     "n": 1,
+     "collisions": 0,
+     "success": 1
+    },
+    "OVERTAKING": {
+     "n": 118,
+     "collisions": 3,
+     "success": 77
+    }
+   },
+   "collision_cases": [
+    {
+     "seed": 20011,
+     "enc": "CROSSING",
+     "last": [
+      [
+       "CROSSING",
+       3.47,
+       -2.3,
+       true
+      ],
+      [
+       "CROSSING",
+       2.9,
+       -2.5,
+       true
+      ],
+      [
+       "CROSSING",
+       2.32,
+       -2.6,
+       true
+      ],
+      [
+       "CROSSING",
+       1.75,
+       -2.7,
+       false
+      ],
+      [
+       "HEAD_ON",
+       1.19,
+       -2.9,
+       false
+      ],
+      [
+       "HEAD_ON",
+       0.67,
+       -3.0,
+       false
+      ]
+     ]
+    },
+    {
+     "seed": 20014,
+     "enc": "CROSSING",
+     "last": [
+      [
+       "CROSSING",
+       2.92,
+       -2.9,
+       true
+      ],
+      [
+       "CROSSING",
+       2.44,
+       -3.1,
+       true
+      ],
+      [
+       "CROSSING",
+       1.96,
+       -3.3,
+       false
+      ],
+      [
+       "CROSSING",
+       1.49,
+       -3.6,
+       false
+      ],
+      [
+       "CROSSING",
+       1.01,
+       -3.8,
+       false
+      ],
+      [
+       "HEAD_ON",
+       0.56,
+       -4.1,
+       false
+      ]
+     ]
+    },
+    {
+     "seed": 20021,
+     "enc": "OVERTAKING",
+     "last": [
+      [
+       "SAFE",
+       2.44,
+       -2.5,
+       true
+      ],
+      [
+       "SAFE",
+       2.15,
+       -2.1,
+       true
+      ],
+      [
+       "SAFE",
+       1.82,
+       -1.8,
+       true
+      ],
+      [
+       "SAFE",
+       1.47,
+       -1.4,
+       true
+      ],
+      [
+       "SAFE",
+       1.09,
+       -0.9,
+       true
+      ],
+      [
+       "SAFE",
+       0.7,
+       -0.4,
+       true
+      ]
+     ]
+    },
+    {
+     "seed": 20022,
+     "enc": "HEAD_ON",
+     "last": [
+      [
+       "HEAD_ON",
+       3.32,
+       4.8,
+       false
+      ],
+      [
+       "HEAD_ON",
+       2.83,
+       7.7,
+       false
+      ],
+      [
+       "HEAD_ON",
+       2.34,
+       7.9,
+       false
+      ],
+      [
+       "HEAD_ON",
+       1.85,
+       8.1,
+       false
+      ],
+      [
+       "HEAD_ON",
+       1.37,
+       8.3,
+       false
+      ],
+      [
+       "HEAD_ON",
+       0.89,
+       8.2,
+       false
+      ]
+     ]
+    },
+    {
+     "seed": 20030,
+     "enc": "OVERTAKING",
+     "last": [
+      [
+       "CROSSING",
+       2.29,
+       8.2,
+       false
+      ],
+      [
+       "CROSSING",
+       2.0,
+       9.6,
+       false
+      ],
+      [
+       "CROSSING",
+       1.67,
+       10.4,
+       false
+      ],
+      [
+       "CROSSING",
+       1.32,
+       10.8,
+       false
+      ],
+      [
+       "CROSSING",
+       0.93,
+       10.9,
+       false
+      ],
+      [
+       "CROSSING",
+       0.53,
+       10.9,
+       false
+      ]
+     ]
+    },
+    {
+     "seed": 20031,
+     "enc": "HEAD_ON",
+     "last": [
+      [
+       "HEAD_ON",
+       3.55,
+       6.8,
+       false
+      ],
+      [
+       "HEAD_ON",
+       2.95,
+       6.6,
+       false
+      ],
+      [
+       "HEAD_ON",
+       2.36,
+       5.9,
+       false
+      ],
+      [
+       "HEAD_ON",
+       1.76,
+       4.6,
+       false
+      ],
+      [
+       "HEAD_ON",
+       1.18,
+       2.6,
+       false
+      ],
+      [
+       "SAFE",
+       0.6,
+       0.4,
+       true
+      ]
+     ]
+    },
+    {
+     "seed": 20032,
+     "enc": "CROSSING",
+     "last": [
+      [
+       "CROSSING",
+       2.33,
+       -2.1,
+       true
+      ],
+      [
+       "CROSSING",
+       1.99,
+       -1.5,
+       false
+      ],
+      [
+       "CROSSING",
+       1.65,
+       -0.7,
+       false
+      ],
+      [
+       "CROSSING",
+       1.3,
+       0.3,
+       false
+      ],
+      [
+       "CROSSING",
+       0.97,
+       1.2,
+       false
+      ],
+      [
+       "CROSSING",
+       0.64,
+       1.9,
+       false
+      ]
+     ]
+    },
+    {
+     "seed": 20035,
+     "enc": "CROSSING",
+     "last": [
+      [
+       "CROSSING",
+       2.71,
+       -2.4,
+       true
+      ],
+      [
+       "CROSSING",
+       2.3,
+       -2.5,
+       true
+      ],
+      [
+       "CROSSING",
+       1.88,
+       -2.6,
+       false
+      ],
+      [
+       "CROSSING",
+       1.46,
+       -2.6,
+       false
+      ],
+      [
+       "CROSSING",
+       1.04,
+       -2.6,
+       false
+      ],
+      [
+       "CROSSING",
+       0.61,
+       -2.5,
+       false
+      ]
+     ]
+    },
+    {
+     "seed": 20041,
+     "enc": "CROSSING",
+     "last": [
+      [
+       "CROSSING",
+       2.98,
+       -2.1,
+       true
+      ],
+      [
+       "HEAD_ON",
+       2.55,
+       -1.8,
+       true
+      ],
+      [
+       "HEAD_ON",
+       2.12,
+       -1.4,
+       true
+      ],
+      [
+       "HEAD_ON",
+       1.68,
+       -0.9,
+       false
+      ],
+      [
+       "HEAD_ON",
+       1.25,
+       -0.2,
+       false
+      ],
+      [
+       "HEAD_ON",
+       0.83,
+       0.8,
+       false
+      ]
+     ]
+    },
+    {
+     "seed": 20047,
+     "enc": "CROSSING",
+     "last": [
+      [
+       "CROSSING",
+       2.16,
+       -1.0,
+       true
+      ],
+      [
+       "CROSSING",
+       1.84,
+       -0.1,
+       false
+      ],
+      [
+       "CROSSING",
+       1.51,
+       0.9,
+       false
+      ],
+      [
+       "CROSSING",
+       1.2,
+       1.7,
+       false
+      ],
+      [
+       "CROSSING",
+       0.89,
+       2.3,
+       false
+      ],
+      [
+       "CROSSING",
+       0.6,
+       2.6,
+       false
+      ]
+     ]
+    }
+   ],
+   "episodes_detail": [
+    {
+     "seed": 20000,
+     "success": true,
+     "collision": false,
+     "min_d": 2.5724,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 25
+    },
+    {
+     "seed": 20001,
+     "success": true,
+     "collision": false,
+     "min_d": 1.0275,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 16
+    },
+    {
+     "seed": 20002,
+     "success": true,
+     "collision": false,
+     "min_d": 0.9615,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 21
+    },
+    {
+     "seed": 20003,
+     "success": true,
+     "collision": false,
+     "min_d": 4.2914,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 13
+    },
+    {
+     "seed": 20004,
+     "success": true,
+     "collision": false,
+     "min_d": 0.739,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 12
+    },
+    {
+     "seed": 20005,
+     "success": false,
+     "collision": false,
+     "min_d": 1.0243,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 23
+    },
+    {
+     "seed": 20006,
+     "success": true,
+     "collision": false,
+     "min_d": 2.5368,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 27
+    },
+    {
+     "seed": 20007,
+     "success": true,
+     "collision": false,
+     "min_d": 1.1862,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 10
+    },
+    {
+     "seed": 20008,
+     "success": false,
+     "collision": false,
+     "min_d": 0.6114,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 20
+    },
+    {
+     "seed": 20009,
+     "success": false,
+     "collision": false,
+     "min_d": 2.0344,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 27
+    },
+    {
+     "seed": 20010,
+     "success": false,
+     "collision": false,
+     "min_d": 1.2335,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 21
+    },
+    {
+     "seed": 20011,
+     "success": false,
+     "collision": true,
+     "min_d": 0.4057,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 8
+    },
+    {
+     "seed": 20012,
+     "success": false,
+     "collision": false,
+     "min_d": 2.3294,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 29
+    },
+    {
+     "seed": 20013,
+     "success": false,
+     "collision": false,
+     "min_d": 0.6577,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 22
+    },
+    {
+     "seed": 20014,
+     "success": false,
+     "collision": true,
+     "min_d": 0.2514,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 10
+    },
+    {
+     "seed": 20015,
+     "success": false,
+     "collision": false,
+     "min_d": 2.2699,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 26
+    },
+    {
+     "seed": 20016,
+     "success": false,
+     "collision": false,
+     "min_d": 1.1242,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 7
+    },
+    {
+     "seed": 20017,
+     "success": true,
+     "collision": false,
+     "min_d": 1.4645,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 10
+    },
+    {
+     "seed": 20018,
+     "success": true,
+     "collision": false,
+     "min_d": 3.4773,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 23
+    },
+    {
+     "seed": 20019,
+     "success": false,
+     "collision": false,
+     "min_d": 1.9116,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 19
+    },
+    {
+     "seed": 20020,
+     "success": false,
+     "collision": false,
+     "min_d": 0.5549,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 26
+    },
+    {
+     "seed": 20021,
+     "success": false,
+     "collision": true,
+     "min_d": 0.3155,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 17
+    },
+    {
+     "seed": 20022,
+     "success": false,
+     "collision": true,
+     "min_d": 0.4241,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 9
+    },
+    {
+     "seed": 20023,
+     "success": false,
+     "collision": false,
+     "min_d": 0.8891,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 20
+    },
+    {
+     "seed": 20024,
+     "success": true,
+     "collision": false,
+     "min_d": 2.9535,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 26
+    },
+    {
+     "seed": 20025,
+     "success": false,
+     "collision": false,
+     "min_d": 1.1914,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 7
+    },
+    {
+     "seed": 20026,
+     "success": true,
+     "collision": false,
+     "min_d": 1.2266,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 17
+    },
+    {
+     "seed": 20027,
+     "success": true,
+     "collision": false,
+     "min_d": 3.6388,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 22
+    },
+    {
+     "seed": 20028,
+     "success": false,
+     "collision": false,
+     "min_d": 1.0822,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 18
+    },
+    {
+     "seed": 20029,
+     "success": false,
+     "collision": false,
+     "min_d": 0.7619,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 28
+    },
+    {
+     "seed": 20030,
+     "success": false,
+     "collision": true,
+     "min_d": 0.2428,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 23
+    },
+    {
+     "seed": 20031,
+     "success": false,
+     "collision": true,
+     "min_d": 0.2339,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 7
+    },
+    {
+     "seed": 20032,
+     "success": false,
+     "collision": true,
+     "min_d": 0.3326,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 13
+    },
+    {
+     "seed": 20033,
+     "success": true,
+     "collision": false,
+     "min_d": 2.9011,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 27
+    },
+    {
+     "seed": 20034,
+     "success": true,
+     "collision": false,
+     "min_d": 0.565,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 19
+    },
+    {
+     "seed": 20035,
+     "success": false,
+     "collision": true,
+     "min_d": 0.194,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 11
+    },
+    {
+     "seed": 20036,
+     "success": true,
+     "collision": false,
+     "min_d": 4.3665,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 18
+    },
+    {
+     "seed": 20037,
+     "success": false,
+     "collision": false,
+     "min_d": 1.3915,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 8
+    },
+    {
+     "seed": 20038,
+     "success": false,
+     "collision": false,
+     "min_d": 1.2391,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 12
+    },
+    {
+     "seed": 20039,
+     "success": true,
+     "collision": false,
+     "min_d": 3.0034,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 19
+    },
+    {
+     "seed": 20040,
+     "success": false,
+     "collision": false,
+     "min_d": 0.846,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 14
+    },
+    {
+     "seed": 20041,
+     "success": false,
+     "collision": true,
+     "min_d": 0.4632,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 10
+    },
+    {
+     "seed": 20042,
+     "success": true,
+     "collision": false,
+     "min_d": 1.0527,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 17
+    },
+    {
+     "seed": 20043,
+     "success": true,
+     "collision": false,
+     "min_d": 1.6503,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 6
+    },
+    {
+     "seed": 20044,
+     "success": true,
+     "collision": false,
+     "min_d": 0.9021,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 17
+    },
+    {
+     "seed": 20045,
+     "success": true,
+     "collision": false,
+     "min_d": 4.3235,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 19
+    },
+    {
+     "seed": 20046,
+     "success": false,
+     "collision": false,
+     "min_d": 1.0036,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 11
+    },
+    {
+     "seed": 20047,
+     "success": false,
+     "collision": true,
+     "min_d": 0.3586,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 14
+    },
+    {
+     "seed": 20048,
+     "success": true,
+     "collision": false,
+     "min_d": 0.9256,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 23
+    },
+    {
+     "seed": 20049,
+     "success": true,
+     "collision": false,
+     "min_d": 1.8313,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 15
+    },
+    {
+     "seed": 20050,
+     "success": false,
+     "collision": false,
+     "min_d": 0.5935,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 18
+    },
+    {
+     "seed": 20051,
+     "success": true,
+     "collision": false,
+     "min_d": 3.9518,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 18
+    },
+    {
+     "seed": 20052,
+     "success": true,
+     "collision": false,
+     "min_d": 1.362,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 19
+    },
+    {
+     "seed": 20053,
+     "success": true,
+     "collision": false,
+     "min_d": 0.5615,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 26
+    },
+    {
+     "seed": 20054,
+     "success": true,
+     "collision": false,
+     "min_d": 0.8832,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 28
+    },
+    {
+     "seed": 20055,
+     "success": false,
+     "collision": true,
+     "min_d": 0.3518,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 7
+    },
+    {
+     "seed": 20056,
+     "success": false,
+     "collision": true,
+     "min_d": 0.1782,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 12
+    },
+    {
+     "seed": 20057,
+     "success": true,
+     "collision": false,
+     "min_d": 1.7644,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 25
+    },
+    {
+     "seed": 20058,
+     "success": false,
+     "collision": true,
+     "min_d": 0.2374,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 7
+    },
+    {
+     "seed": 20059,
+     "success": false,
+     "collision": true,
+     "min_d": 0.1698,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 12
+    },
+    {
+     "seed": 20060,
+     "success": true,
+     "collision": false,
+     "min_d": 3.0622,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 26
+    },
+    {
+     "seed": 20061,
+     "success": false,
+     "collision": true,
+     "min_d": 0.495,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 8
+    },
+    {
+     "seed": 20062,
+     "success": true,
+     "collision": false,
+     "min_d": 0.9686,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 30
+    },
+    {
+     "seed": 20063,
+     "success": true,
+     "collision": false,
+     "min_d": 3.17,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 27
+    },
+    {
+     "seed": 20064,
+     "success": false,
+     "collision": false,
+     "min_d": 1.9499,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 8
+    },
+    {
+     "seed": 20065,
+     "success": false,
+     "collision": false,
+     "min_d": 0.6973,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 23
+    },
+    {
+     "seed": 20066,
+     "success": true,
+     "collision": false,
+     "min_d": 1.2446,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 20
+    },
+    {
+     "seed": 20067,
+     "success": true,
+     "collision": false,
+     "min_d": 0.8887,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 12
+    },
+    {
+     "seed": 20068,
+     "success": false,
+     "collision": true,
+     "min_d": 0.3861,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 12
+    },
+    {
+     "seed": 20069,
+     "success": true,
+     "collision": false,
+     "min_d": 1.9759,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 26
+    },
+    {
+     "seed": 20070,
+     "success": true,
+     "collision": false,
+     "min_d": 0.63,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 13
+    },
+    {
+     "seed": 20071,
+     "success": false,
+     "collision": false,
+     "min_d": 1.0485,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 34
+    },
+    {
+     "seed": 20072,
+     "success": false,
+     "collision": false,
+     "min_d": 4.4505,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 17
+    },
+    {
+     "seed": 20073,
+     "success": true,
+     "collision": false,
+     "min_d": 1.3567,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 9
+    },
+    {
+     "seed": 20074,
+     "success": false,
+     "collision": false,
+     "min_d": 0.7166,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 18
+    },
+    {
+     "seed": 20075,
+     "success": true,
+     "collision": false,
+     "min_d": 4.23,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 15
+    },
+    {
+     "seed": 20076,
+     "success": true,
+     "collision": false,
+     "min_d": 1.3785,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 8
+    },
+    {
+     "seed": 20077,
+     "success": false,
+     "collision": true,
+     "min_d": 0.4974,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 14
+    },
+    {
+     "seed": 20078,
+     "success": true,
+     "collision": false,
+     "min_d": 2.745,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 30
+    },
+    {
+     "seed": 20079,
+     "success": true,
+     "collision": false,
+     "min_d": 1.4078,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 26
+    },
+    {
+     "seed": 20080,
+     "success": true,
+     "collision": false,
+     "min_d": 1.5568,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 9
+    },
+    {
+     "seed": 20081,
+     "success": false,
+     "collision": false,
+     "min_d": 2.6811,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 25
+    },
+    {
+     "seed": 20082,
+     "success": false,
+     "collision": true,
+     "min_d": 0.2127,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 8
+    },
+    {
+     "seed": 20083,
+     "success": false,
+     "collision": false,
+     "min_d": 1.5734,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 12
+    },
+    {
+     "seed": 20084,
+     "success": true,
+     "collision": false,
+     "min_d": 1.7822,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 27
+    },
+    {
+     "seed": 20085,
+     "success": false,
+     "collision": false,
+     "min_d": 1.02,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 19
+    },
+    {
+     "seed": 20086,
+     "success": false,
+     "collision": false,
+     "min_d": 0.8257,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 17
+    },
+    {
+     "seed": 20087,
+     "success": false,
+     "collision": false,
+     "min_d": 0.6656,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 27
+    },
+    {
+     "seed": 20088,
+     "success": false,
+     "collision": true,
+     "min_d": 0.4663,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 9
+    },
+    {
+     "seed": 20089,
+     "success": true,
+     "collision": false,
+     "min_d": 0.6607,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 29
+    },
+    {
+     "seed": 20090,
+     "success": true,
+     "collision": false,
+     "min_d": 2.6511,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 26
+    },
+    {
+     "seed": 20091,
+     "success": true,
+     "collision": false,
+     "min_d": 0.9295,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 18
+    },
+    {
+     "seed": 20092,
+     "success": false,
+     "collision": true,
+     "min_d": 0.2887,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 14
+    },
+    {
+     "seed": 20093,
+     "success": true,
+     "collision": false,
+     "min_d": 0.9487,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 28
+    },
+    {
+     "seed": 20094,
+     "success": false,
+     "collision": false,
+     "min_d": 1.3767,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 6
+    },
+    {
+     "seed": 20095,
+     "success": false,
+     "collision": false,
+     "min_d": 1.5324,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 9
+    },
+    {
+     "seed": 20096,
+     "success": false,
+     "collision": false,
+     "min_d": 1.7171,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 32
+    },
+    {
+     "seed": 20097,
+     "success": false,
+     "collision": false,
+     "min_d": 1.4038,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 15
+    },
+    {
+     "seed": 20098,
+     "success": true,
+     "collision": false,
+     "min_d": 0.5911,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 16
+    },
+    {
+     "seed": 20099,
+     "success": true,
+     "collision": false,
+     "min_d": 3.7221,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 26
+    },
+    {
+     "seed": 20100,
+     "success": true,
+     "collision": false,
+     "min_d": 2.2718,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 6
+    },
+    {
+     "seed": 20101,
+     "success": false,
+     "collision": true,
+     "min_d": 0.3648,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 15
+    },
+    {
+     "seed": 20102,
+     "success": true,
+     "collision": false,
+     "min_d": 4.8831,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 6
+    },
+    {
+     "seed": 20103,
+     "success": false,
+     "collision": true,
+     "min_d": 0.4407,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 8
+    },
+    {
+     "seed": 20104,
+     "success": false,
+     "collision": false,
+     "min_d": 1.1013,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 16
+    },
+    {
+     "seed": 20105,
+     "success": false,
+     "collision": true,
+     "min_d": 0.3332,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 15
+    },
+    {
+     "seed": 20106,
+     "success": true,
+     "collision": false,
+     "min_d": 0.8925,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 13
+    },
+    {
+     "seed": 20107,
+     "success": true,
+     "collision": false,
+     "min_d": 0.8287,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 33
+    },
+    {
+     "seed": 20108,
+     "success": true,
+     "collision": false,
+     "min_d": 3.4621,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 17
+    },
+    {
+     "seed": 20109,
+     "success": true,
+     "collision": false,
+     "min_d": 1.09,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 8
+    },
+    {
+     "seed": 20110,
+     "success": false,
+     "collision": false,
+     "min_d": 0.5444,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 23
+    },
+    {
+     "seed": 20111,
+     "success": true,
+     "collision": false,
+     "min_d": 2.8082,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 29
+    },
+    {
+     "seed": 20112,
+     "success": false,
+     "collision": false,
+     "min_d": 0.5981,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 15
+    },
+    {
+     "seed": 20113,
+     "success": false,
+     "collision": false,
+     "min_d": 0.6551,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 26
+    },
+    {
+     "seed": 20114,
+     "success": false,
+     "collision": false,
+     "min_d": 3.4555,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 23
+    },
+    {
+     "seed": 20115,
+     "success": true,
+     "collision": false,
+     "min_d": 0.7221,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 12
+    },
+    {
+     "seed": 20116,
+     "success": true,
+     "collision": false,
+     "min_d": 0.7011,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 15
+    },
+    {
+     "seed": 20117,
+     "success": true,
+     "collision": false,
+     "min_d": 3.2754,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 24
+    },
+    {
+     "seed": 20118,
+     "success": true,
+     "collision": false,
+     "min_d": 0.9918,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 13
+    },
+    {
+     "seed": 20119,
+     "success": true,
+     "collision": false,
+     "min_d": 0.5004,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 41
+    },
+    {
+     "seed": 20120,
+     "success": true,
+     "collision": false,
+     "min_d": 1.955,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 24
+    },
+    {
+     "seed": 20121,
+     "success": true,
+     "collision": false,
+     "min_d": 0.8104,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 16
+    },
+    {
+     "seed": 20122,
+     "success": false,
+     "collision": true,
+     "min_d": 0.3075,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 12
+    },
+    {
+     "seed": 20123,
+     "success": true,
+     "collision": false,
+     "min_d": 3.5137,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 24
+    },
+    {
+     "seed": 20124,
+     "success": false,
+     "collision": false,
+     "min_d": 1.0552,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 18
+    },
+    {
+     "seed": 20125,
+     "success": false,
+     "collision": false,
+     "min_d": 0.5385,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 23
+    },
+    {
+     "seed": 20126,
+     "success": false,
+     "collision": false,
+     "min_d": 3.1334,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 28
+    },
+    {
+     "seed": 20127,
+     "success": false,
+     "collision": false,
+     "min_d": 2.4097,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 6
+    },
+    {
+     "seed": 20128,
+     "success": false,
+     "collision": true,
+     "min_d": 0.4282,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 11
+    },
+    {
+     "seed": 20129,
+     "success": true,
+     "collision": false,
+     "min_d": 3.1643,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 30
+    },
+    {
+     "seed": 20130,
+     "success": false,
+     "collision": false,
+     "min_d": 0.9122,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 19
+    },
+    {
+     "seed": 20131,
+     "success": false,
+     "collision": true,
+     "min_d": 0.2535,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 15
+    },
+    {
+     "seed": 20132,
+     "success": true,
+     "collision": false,
+     "min_d": 2.1522,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 22
+    },
+    {
+     "seed": 20133,
+     "success": true,
+     "collision": false,
+     "min_d": 1.4019,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 14
+    },
+    {
+     "seed": 20134,
+     "success": false,
+     "collision": true,
+     "min_d": 0.3836,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 11
+    },
+    {
+     "seed": 20135,
+     "success": false,
+     "collision": false,
+     "min_d": 2.7427,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 26
+    },
+    {
+     "seed": 20136,
+     "success": true,
+     "collision": false,
+     "min_d": 1.0837,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 18
+    },
+    {
+     "seed": 20137,
+     "success": true,
+     "collision": false,
+     "min_d": 0.5868,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 28
+    },
+    {
+     "seed": 20138,
+     "success": false,
+     "collision": false,
+     "min_d": 1.3522,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 30
+    },
+    {
+     "seed": 20139,
+     "success": false,
+     "collision": false,
+     "min_d": 0.8291,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 18
+    },
+    {
+     "seed": 20140,
+     "success": true,
+     "collision": false,
+     "min_d": 1.5853,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 13
+    },
+    {
+     "seed": 20141,
+     "success": true,
+     "collision": false,
+     "min_d": 3.3219,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 21
+    },
+    {
+     "seed": 20142,
+     "success": true,
+     "collision": false,
+     "min_d": 1.7001,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 29
+    },
+    {
+     "seed": 20143,
+     "success": false,
+     "collision": true,
+     "min_d": 0.3905,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 15
+    },
+    {
+     "seed": 20144,
+     "success": true,
+     "collision": false,
+     "min_d": 2.4231,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 29
+    },
+    {
+     "seed": 20145,
+     "success": true,
+     "collision": false,
+     "min_d": 0.8999,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 17
+    },
+    {
+     "seed": 20146,
+     "success": false,
+     "collision": true,
+     "min_d": 0.447,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 12
+    },
+    {
+     "seed": 20147,
+     "success": false,
+     "collision": false,
+     "min_d": 2.6327,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 29
+    },
+    {
+     "seed": 20148,
+     "success": false,
+     "collision": false,
+     "min_d": 1.0772,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 17
+    },
+    {
+     "seed": 20149,
+     "success": false,
+     "collision": false,
+     "min_d": 0.6862,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 19
+    },
+    {
+     "seed": 20150,
+     "success": true,
+     "collision": false,
+     "min_d": 1.6592,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 23
+    },
+    {
+     "seed": 20151,
+     "success": true,
+     "collision": false,
+     "min_d": 0.6505,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 15
+    },
+    {
+     "seed": 20152,
+     "success": false,
+     "collision": false,
+     "min_d": 1.2887,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 10
+    },
+    {
+     "seed": 20153,
+     "success": true,
+     "collision": false,
+     "min_d": 2.7467,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 21
+    },
+    {
+     "seed": 20154,
+     "success": false,
+     "collision": false,
+     "min_d": 1.3164,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 6
+    },
+    {
+     "seed": 20155,
+     "success": true,
+     "collision": false,
+     "min_d": 0.5413,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 19
+    },
+    {
+     "seed": 20156,
+     "success": true,
+     "collision": false,
+     "min_d": 3.3545,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 20
+    },
+    {
+     "seed": 20157,
+     "success": false,
+     "collision": true,
+     "min_d": 0.2251,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 9
+    },
+    {
+     "seed": 20158,
+     "success": true,
+     "collision": false,
+     "min_d": 1.296,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 16
+    },
+    {
+     "seed": 20159,
+     "success": true,
+     "collision": false,
+     "min_d": 3.2893,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 26
+    },
+    {
+     "seed": 20160,
+     "success": false,
+     "collision": false,
+     "min_d": 0.9052,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 26
+    },
+    {
+     "seed": 20161,
+     "success": true,
+     "collision": false,
+     "min_d": 1.4917,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 8
+    },
+    {
+     "seed": 20162,
+     "success": true,
+     "collision": false,
+     "min_d": 2.7546,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 27
+    },
+    {
+     "seed": 20163,
+     "success": true,
+     "collision": false,
+     "min_d": 0.6162,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 15
+    },
+    {
+     "seed": 20164,
+     "success": false,
+     "collision": true,
+     "min_d": 0.1479,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 11
+    },
+    {
+     "seed": 20165,
+     "success": false,
+     "collision": false,
+     "min_d": 3.9312,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 22
+    },
+    {
+     "seed": 20166,
+     "success": true,
+     "collision": false,
+     "min_d": 1.8235,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 15
+    },
+    {
+     "seed": 20167,
+     "success": true,
+     "collision": false,
+     "min_d": 0.869,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 22
+    },
+    {
+     "seed": 20168,
+     "success": false,
+     "collision": false,
+     "min_d": 1.91,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 25
+    },
+    {
+     "seed": 20169,
+     "success": false,
+     "collision": false,
+     "min_d": 0.6303,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 16
+    },
+    {
+     "seed": 20170,
+     "success": true,
+     "collision": false,
+     "min_d": 1.5099,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 12
+    },
+    {
+     "seed": 20171,
+     "success": true,
+     "collision": false,
+     "min_d": 2.5167,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 28
+    },
+    {
+     "seed": 20172,
+     "success": false,
+     "collision": true,
+     "min_d": 0.3243,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 10
+    },
+    {
+     "seed": 20173,
+     "success": false,
+     "collision": false,
+     "min_d": 1.7484,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 15
+    },
+    {
+     "seed": 20174,
+     "success": true,
+     "collision": false,
+     "min_d": 2.4426,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 30
+    },
+    {
+     "seed": 20175,
+     "success": false,
+     "collision": false,
+     "min_d": 1.8335,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 7
+    },
+    {
+     "seed": 20176,
+     "success": true,
+     "collision": false,
+     "min_d": 1.1576,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 13
+    },
+    {
+     "seed": 20177,
+     "success": true,
+     "collision": false,
+     "min_d": 2.2264,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 30
+    },
+    {
+     "seed": 20178,
+     "success": true,
+     "collision": false,
+     "min_d": 1.104,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 9
+    },
+    {
+     "seed": 20179,
+     "success": false,
+     "collision": false,
+     "min_d": 0.5475,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 16
+    },
+    {
+     "seed": 20180,
+     "success": false,
+     "collision": false,
+     "min_d": 2.0999,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 30
+    },
+    {
+     "seed": 20181,
+     "success": false,
+     "collision": false,
+     "min_d": 0.7162,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 12
+    },
+    {
+     "seed": 20182,
+     "success": false,
+     "collision": false,
+     "min_d": 1.2467,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 16
+    },
+    {
+     "seed": 20183,
+     "success": false,
+     "collision": false,
+     "min_d": 2.1547,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 28
+    },
+    {
+     "seed": 20184,
+     "success": false,
+     "collision": true,
+     "min_d": 0.2548,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 7
+    },
+    {
+     "seed": 20185,
+     "success": true,
+     "collision": false,
+     "min_d": 1.0615,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 22
+    },
+    {
+     "seed": 20186,
+     "success": true,
+     "collision": false,
+     "min_d": 3.2525,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 28
+    },
+    {
+     "seed": 20187,
+     "success": true,
+     "collision": false,
+     "min_d": 1.5555,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 7
+    },
+    {
+     "seed": 20188,
+     "success": true,
+     "collision": false,
+     "min_d": 0.5727,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 12
+    },
+    {
+     "seed": 20189,
+     "success": true,
+     "collision": false,
+     "min_d": 4.2348,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 16
+    },
+    {
+     "seed": 20190,
+     "success": false,
+     "collision": false,
+     "min_d": 0.5293,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 16
+    },
+    {
+     "seed": 20191,
+     "success": false,
+     "collision": false,
+     "min_d": 0.5394,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 22
+    },
+    {
+     "seed": 20192,
+     "success": true,
+     "collision": false,
+     "min_d": 1.9674,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 26
+    },
+    {
+     "seed": 20193,
+     "success": true,
+     "collision": false,
+     "min_d": 0.8506,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 13
+    },
+    {
+     "seed": 20194,
+     "success": true,
+     "collision": false,
+     "min_d": 0.5324,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 22
+    },
+    {
+     "seed": 20195,
+     "success": true,
+     "collision": false,
+     "min_d": 1.8234,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 28
+    },
+    {
+     "seed": 20196,
+     "success": false,
+     "collision": false,
+     "min_d": 2.1134,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 20
+    },
+    {
+     "seed": 20197,
+     "success": false,
+     "collision": true,
+     "min_d": 0.4574,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 10
+    },
+    {
+     "seed": 20198,
+     "success": true,
+     "collision": false,
+     "min_d": 4.0488,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 17
+    },
+    {
+     "seed": 20199,
+     "success": false,
+     "collision": true,
+     "min_d": 0.0023,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 9
+    },
+    {
+     "seed": 20200,
+     "success": false,
+     "collision": false,
+     "min_d": 1.0767,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 25
+    },
+    {
+     "seed": 20201,
+     "success": true,
+     "collision": false,
+     "min_d": 4.3536,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 20
+    },
+    {
+     "seed": 20202,
+     "success": true,
+     "collision": false,
+     "min_d": 1.4313,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 8
+    },
+    {
+     "seed": 20203,
+     "success": false,
+     "collision": true,
+     "min_d": 0.4654,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 12
+    },
+    {
+     "seed": 20204,
+     "success": false,
+     "collision": false,
+     "min_d": 2.1548,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 32
+    },
+    {
+     "seed": 20205,
+     "success": false,
+     "collision": false,
+     "min_d": 0.7627,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 21
+    },
+    {
+     "seed": 20206,
+     "success": false,
+     "collision": true,
+     "min_d": 0.2786,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 11
+    },
+    {
+     "seed": 20207,
+     "success": true,
+     "collision": false,
+     "min_d": 2.6917,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 20
+    },
+    {
+     "seed": 20208,
+     "success": true,
+     "collision": false,
+     "min_d": 1.4492,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 15
+    },
+    {
+     "seed": 20209,
+     "success": false,
+     "collision": true,
+     "min_d": 0.4753,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 12
+    },
+    {
+     "seed": 20210,
+     "success": true,
+     "collision": false,
+     "min_d": 2.9352,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 20
+    },
+    {
+     "seed": 20211,
+     "success": false,
+     "collision": false,
+     "min_d": 2.2846,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 6
+    },
+    {
+     "seed": 20212,
+     "success": true,
+     "collision": false,
+     "min_d": 0.8759,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 23
+    },
+    {
+     "seed": 20213,
+     "success": true,
+     "collision": false,
+     "min_d": 3.3466,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 25
+    },
+    {
+     "seed": 20214,
+     "success": false,
+     "collision": false,
+     "min_d": 1.1634,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 17
+    },
+    {
+     "seed": 20215,
+     "success": false,
+     "collision": true,
+     "min_d": 0.3669,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 12
+    },
+    {
+     "seed": 20216,
+     "success": false,
+     "collision": false,
+     "min_d": 2.0819,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 28
+    },
+    {
+     "seed": 20217,
+     "success": false,
+     "collision": true,
+     "min_d": 0.2523,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 8
+    },
+    {
+     "seed": 20218,
+     "success": false,
+     "collision": false,
+     "min_d": 1.5036,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 9
+    },
+    {
+     "seed": 20219,
+     "success": true,
+     "collision": false,
+     "min_d": 1.8486,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 31
+    },
+    {
+     "seed": 20220,
+     "success": true,
+     "collision": false,
+     "min_d": 1.5413,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 8
+    },
+    {
+     "seed": 20221,
+     "success": false,
+     "collision": true,
+     "min_d": 0.1943,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 14
+    },
+    {
+     "seed": 20222,
+     "success": true,
+     "collision": false,
+     "min_d": 2.4944,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 28
+    },
+    {
+     "seed": 20223,
+     "success": false,
+     "collision": true,
+     "min_d": 0.3673,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 6
+    },
+    {
+     "seed": 20224,
+     "success": false,
+     "collision": true,
+     "min_d": 0.3652,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 13
+    },
+    {
+     "seed": 20225,
+     "success": true,
+     "collision": false,
+     "min_d": 4.666,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 11
+    },
+    {
+     "seed": 20226,
+     "success": true,
+     "collision": false,
+     "min_d": 1.7412,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 8
+    },
+    {
+     "seed": 20227,
+     "success": false,
+     "collision": false,
+     "min_d": 0.8667,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 17
+    },
+    {
+     "seed": 20228,
+     "success": true,
+     "collision": false,
+     "min_d": 3.8889,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 20
+    },
+    {
+     "seed": 20229,
+     "success": true,
+     "collision": false,
+     "min_d": 1.6718,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 7
+    },
+    {
+     "seed": 20230,
+     "success": false,
+     "collision": true,
+     "min_d": 0.409,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 10
+    },
+    {
+     "seed": 20231,
+     "success": true,
+     "collision": false,
+     "min_d": 1.5232,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 26
+    },
+    {
+     "seed": 20232,
+     "success": true,
+     "collision": false,
+     "min_d": 0.8493,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 19
+    },
+    {
+     "seed": 20233,
+     "success": false,
+     "collision": false,
+     "min_d": 1.0699,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 30
+    },
+    {
+     "seed": 20234,
+     "success": false,
+     "collision": false,
+     "min_d": 1.9655,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 27
+    },
+    {
+     "seed": 20235,
+     "success": false,
+     "collision": false,
+     "min_d": 0.6806,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 24
+    },
+    {
+     "seed": 20236,
+     "success": false,
+     "collision": false,
+     "min_d": 0.7144,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 28
+    },
+    {
+     "seed": 20237,
+     "success": false,
+     "collision": false,
+     "min_d": 1.0221,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 29
+    },
+    {
+     "seed": 20238,
+     "success": true,
+     "collision": false,
+     "min_d": 2.1643,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 23
+    },
+    {
+     "seed": 20239,
+     "success": false,
+     "collision": true,
+     "min_d": 0.1318,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 9
+    },
+    {
+     "seed": 20240,
+     "success": true,
+     "collision": false,
+     "min_d": 2.5258,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 28
+    },
+    {
+     "seed": 20241,
+     "success": false,
+     "collision": false,
+     "min_d": 1.603,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 15
+    },
+    {
+     "seed": 20242,
+     "success": false,
+     "collision": false,
+     "min_d": 1.0258,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 21
+    },
+    {
+     "seed": 20243,
+     "success": true,
+     "collision": false,
+     "min_d": 1.2302,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 24
+    },
+    {
+     "seed": 20244,
+     "success": true,
+     "collision": false,
+     "min_d": 1.1677,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 31
+    },
+    {
+     "seed": 20245,
+     "success": true,
+     "collision": false,
+     "min_d": 1.1378,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 15
+    },
+    {
+     "seed": 20246,
+     "success": true,
+     "collision": false,
+     "min_d": 2.3494,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 21
+    },
+    {
+     "seed": 20247,
+     "success": true,
+     "collision": false,
+     "min_d": 1.8918,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 18
+    },
+    {
+     "seed": 20248,
+     "success": false,
+     "collision": true,
+     "min_d": 0.4618,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 9
+    },
+    {
+     "seed": 20249,
+     "success": true,
+     "collision": false,
+     "min_d": 5.1415,
+     "enc": "NONE",
+     "blocked": 0,
+     "checks": 0
+    },
+    {
+     "seed": 20250,
+     "success": true,
+     "collision": false,
+     "min_d": 0.7348,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 17
+    },
+    {
+     "seed": 20251,
+     "success": false,
+     "collision": false,
+     "min_d": 0.5855,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 20
+    },
+    {
+     "seed": 20252,
+     "success": true,
+     "collision": false,
+     "min_d": 4.4763,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 17
+    },
+    {
+     "seed": 20253,
+     "success": false,
+     "collision": true,
+     "min_d": 0.2204,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 8
+    },
+    {
+     "seed": 20254,
+     "success": false,
+     "collision": false,
+     "min_d": 0.9337,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 16
+    },
+    {
+     "seed": 20255,
+     "success": true,
+     "collision": false,
+     "min_d": 1.3093,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 28
+    },
+    {
+     "seed": 20256,
+     "success": true,
+     "collision": false,
+     "min_d": 1.1706,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 11
+    },
+    {
+     "seed": 20257,
+     "success": false,
+     "collision": false,
+     "min_d": 0.7726,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 26
+    },
+    {
+     "seed": 20258,
+     "success": true,
+     "collision": false,
+     "min_d": 3.3942,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 26
+    },
+    {
+     "seed": 20259,
+     "success": false,
+     "collision": true,
+     "min_d": 0.1477,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 9
+    },
+    {
+     "seed": 20260,
+     "success": false,
+     "collision": true,
+     "min_d": 0.4988,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 11
+    },
+    {
+     "seed": 20261,
+     "success": false,
+     "collision": false,
+     "min_d": 2.6129,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 31
+    },
+    {
+     "seed": 20262,
+     "success": true,
+     "collision": false,
+     "min_d": 1.6294,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 15
+    },
+    {
+     "seed": 20263,
+     "success": false,
+     "collision": false,
+     "min_d": 0.8806,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 29
+    },
+    {
+     "seed": 20264,
+     "success": true,
+     "collision": false,
+     "min_d": 3.5366,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 19
+    },
+    {
+     "seed": 20265,
+     "success": false,
+     "collision": false,
+     "min_d": 0.7007,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 19
+    },
+    {
+     "seed": 20266,
+     "success": true,
+     "collision": false,
+     "min_d": 1.3275,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 26
+    },
+    {
+     "seed": 20267,
+     "success": true,
+     "collision": false,
+     "min_d": 2.5027,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 22
+    },
+    {
+     "seed": 20268,
+     "success": true,
+     "collision": false,
+     "min_d": 2.0609,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 6
+    },
+    {
+     "seed": 20269,
+     "success": false,
+     "collision": true,
+     "min_d": 0.3116,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 10
+    },
+    {
+     "seed": 20270,
+     "success": true,
+     "collision": false,
+     "min_d": 1.8164,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 29
+    },
+    {
+     "seed": 20271,
+     "success": false,
+     "collision": false,
+     "min_d": 0.8541,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 13
+    },
+    {
+     "seed": 20272,
+     "success": false,
+     "collision": true,
+     "min_d": 0.4429,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 11
+    },
+    {
+     "seed": 20273,
+     "success": true,
+     "collision": false,
+     "min_d": 4.453,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 14
+    },
+    {
+     "seed": 20274,
+     "success": false,
+     "collision": false,
+     "min_d": 1.8543,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 11
+    },
+    {
+     "seed": 20275,
+     "success": false,
+     "collision": true,
+     "min_d": 0.2517,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 14
+    },
+    {
+     "seed": 20276,
+     "success": true,
+     "collision": false,
+     "min_d": 1.5028,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 29
+    },
+    {
+     "seed": 20277,
+     "success": false,
+     "collision": false,
+     "min_d": 0.8884,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 19
+    },
+    {
+     "seed": 20278,
+     "success": false,
+     "collision": true,
+     "min_d": 0.4324,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 10
+    },
+    {
+     "seed": 20279,
+     "success": false,
+     "collision": false,
+     "min_d": 3.616,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 22
+    },
+    {
+     "seed": 20280,
+     "success": false,
+     "collision": false,
+     "min_d": 2.1525,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 7
+    },
+    {
+     "seed": 20281,
+     "success": true,
+     "collision": false,
+     "min_d": 0.6898,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 19
+    },
+    {
+     "seed": 20282,
+     "success": false,
+     "collision": false,
+     "min_d": 2.2095,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 31
+    },
+    {
+     "seed": 20283,
+     "success": true,
+     "collision": false,
+     "min_d": 1.3431,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 17
+    },
+    {
+     "seed": 20284,
+     "success": false,
+     "collision": false,
+     "min_d": 0.8022,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 15
+    },
+    {
+     "seed": 20285,
+     "success": true,
+     "collision": false,
+     "min_d": 1.514,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 20
+    },
+    {
+     "seed": 20286,
+     "success": false,
+     "collision": false,
+     "min_d": 2.3111,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 7
+    },
+    {
+     "seed": 20287,
+     "success": false,
+     "collision": true,
+     "min_d": 0.2513,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 9
+    },
+    {
+     "seed": 20288,
+     "success": false,
+     "collision": false,
+     "min_d": 3.3131,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 23
+    },
+    {
+     "seed": 20289,
+     "success": false,
+     "collision": true,
+     "min_d": 0.1724,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 8
+    },
+    {
+     "seed": 20290,
+     "success": false,
+     "collision": true,
+     "min_d": 0.1684,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 11
+    },
+    {
+     "seed": 20291,
+     "success": false,
+     "collision": false,
+     "min_d": 1.8074,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 25
+    },
+    {
+     "seed": 20292,
+     "success": true,
+     "collision": false,
+     "min_d": 2.2075,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 25
+    },
+    {
+     "seed": 20293,
+     "success": false,
+     "collision": true,
+     "min_d": 0.4223,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 17
+    },
+    {
+     "seed": 20294,
+     "success": true,
+     "collision": false,
+     "min_d": 2.6602,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 22
+    },
+    {
+     "seed": 20295,
+     "success": false,
+     "collision": true,
+     "min_d": 0.4233,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 9
+    },
+    {
+     "seed": 20296,
+     "success": false,
+     "collision": true,
+     "min_d": 0.2655,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 12
+    },
+    {
+     "seed": 20297,
+     "success": false,
+     "collision": false,
+     "min_d": 1.8688,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 27
+    },
+    {
+     "seed": 20298,
+     "success": false,
+     "collision": false,
+     "min_d": 2.4923,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 7
+    },
+    {
+     "seed": 20299,
+     "success": false,
+     "collision": true,
+     "min_d": 0.494,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 9
+    }
+   ]
+  },
+  "on": {
+   "executed_turn_steps_neg_pos": {
+    "OVERTAKING": [
+     130,
+     1909
+    ],
+    "HEAD_ON": [
+     365,
+     0
+    ],
+    "CROSSING": [
+     856,
+     0
+    ]
+   },
+   "executed_turn_steps_neg_pos_v0labels": {
+    "OVERTAKING": [
+     130,
+     1909
+    ],
+    "HEAD_ON": [
+     365,
+     0
+    ],
+    "CROSSING": [
+     856,
+     0
+    ]
+   },
+   "episodes": 300,
+   "success": 133,
+   "success_rate": 0.44333333333333336,
+   "success_ci95": [
+    0.388185929862749,
+    0.4999136588703277
+   ],
+   "collisions": 63,
+   "collision_rate": 0.21,
+   "collision_ci95": [
+    0.16772109488365303,
+    0.25961209451503364
+   ],
+   "collision_upper95": 0.25241839294135443,
+   "near_miss_lt2L": 231,
+   "near_miss_rate": 0.77,
+   "min_sep_median": 1.066809802080705,
+   "verifier_checks": 5473,
+   "would_block_steps": 2228,
+   "blocked_steps": 2228,
+   "overhead_ms_mean": 1.7496869259995471,
+   "overhead_ms_p99": 3.268797360060488,
+   "by_first_encounter": {
+    "CROSSING": {
+     "n": 117,
+     "collisions": 38,
+     "success": 29
+    },
+    "HEAD_ON": {
+     "n": 64,
+     "collisions": 19,
+     "success": 24
+    },
+    "NONE": {
+     "n": 1,
+     "collisions": 0,
+     "success": 1
+    },
+    "OVERTAKING": {
+     "n": 118,
+     "collisions": 6,
+     "success": 79
+    }
+   },
+   "collision_cases": [
+    {
+     "seed": 20011,
+     "enc": "CROSSING",
+     "last": [
+      [
+       "CROSSING",
+       3.47,
+       -2.3,
+       true
+      ],
+      [
+       "CROSSING",
+       2.9,
+       -2.5,
+       true
+      ],
+      [
+       "CROSSING",
+       2.32,
+       -2.6,
+       true
+      ],
+      [
+       "CROSSING",
+       1.75,
+       -15.0,
+       false
+      ],
+      [
+       "HEAD_ON",
+       1.19,
+       -15.0,
+       false
+      ],
+      [
+       "HEAD_ON",
+       0.67,
+       -35.0,
+       false
+      ]
+     ]
+    },
+    {
+     "seed": 20014,
+     "enc": "CROSSING",
+     "last": [
+      [
+       "CROSSING",
+       2.92,
+       -2.9,
+       true
+      ],
+      [
+       "CROSSING",
+       2.44,
+       -3.1,
+       true
+      ],
+      [
+       "CROSSING",
+       1.96,
+       -15.0,
+       false
+      ],
+      [
+       "CROSSING",
+       1.49,
+       -15.0,
+       false
+      ],
+      [
+       "CROSSING",
+       1.01,
+       -15.0,
+       false
+      ],
+      [
+       "HEAD_ON",
+       0.56,
+       -35.0,
+       false
+      ]
+     ]
+    },
+    {
+     "seed": 20021,
+     "enc": "OVERTAKING",
+     "last": [
+      [
+       "SAFE",
+       2.4,
+       -2.0,
+       true
+      ],
+      [
+       "SAFE",
+       2.14,
+       -2.5,
+       true
+      ],
+      [
+       "SAFE",
+       1.85,
+       -2.2,
+       true
+      ],
+      [
+       "SAFE",
+       1.52,
+       -1.8,
+       true
+      ],
+      [
+       "SAFE",
+       1.17,
+       -1.5,
+       true
+      ],
+      [
+       "SAFE",
+       0.78,
+       -1.0,
+       true
+      ]
+     ]
+    },
+    {
+     "seed": 20022,
+     "enc": "HEAD_ON",
+     "last": [
+      [
+       "HEAD_ON",
+       2.83,
+       -15.0,
+       false
+      ],
+      [
+       "HEAD_ON",
+       2.34,
+       -15.0,
+       false
+      ],
+      [
+       "HEAD_ON",
+       1.86,
+       -15.0,
+       false
+      ],
+      [
+       "CROSSING",
+       1.38,
+       -15.0,
+       false
+      ],
+      [
+       "CROSSING",
+       0.92,
+       -35.0,
+       false
+      ],
+      [
+       "CROSSING",
+       0.52,
+       -35.0,
+       false
+      ]
+     ]
+    },
+    {
+     "seed": 20031,
+     "enc": "HEAD_ON",
+     "last": [
+      [
+       "HEAD_ON",
+       3.55,
+       -15.0,
+       false
+      ],
+      [
+       "HEAD_ON",
+       2.95,
+       -15.0,
+       false
+      ],
+      [
+       "HEAD_ON",
+       2.36,
+       -15.0,
+       false
+      ],
+      [
+       "HEAD_ON",
+       1.76,
+       -15.0,
+       false
+      ],
+      [
+       "HEAD_ON",
+       1.17,
+       -15.0,
+       false
+      ],
+      [
+       "HEAD_ON",
+       0.59,
+       -35.0,
+       false
+      ]
+     ]
+    },
+    {
+     "seed": 20032,
+     "enc": "CROSSING",
+     "last": [
+      [
+       "CROSSING",
+       2.33,
+       -2.1,
+       true
+      ],
+      [
+       "CROSSING",
+       1.99,
+       -15.0,
+       false
+      ],
+      [
+       "CROSSING",
+       1.65,
+       -15.0,
+       false
+      ],
+      [
+       "CROSSING",
+       1.3,
+       -15.0,
+       false
+      ],
+      [
+       "CROSSING",
+       0.97,
+       -35.0,
+       false
+      ],
+      [
+       "CROSSING",
+       0.64,
+       -35.0,
+       false
+      ]
+     ]
+    },
+    {
+     "seed": 20035,
+     "enc": "CROSSING",
+     "last": [
+      [
+       "CROSSING",
+       2.71,
+       -2.4,
+       true
+      ],
+      [
+       "CROSSING",
+       2.3,
+       -2.5,
+       true
+      ],
+      [
+       "CROSSING",
+       1.88,
+       -15.0,
+       false
+      ],
+      [
+       "CROSSING",
+       1.46,
+       -15.0,
+       false
+      ],
+      [
+       "CROSSING",
+       1.04,
+       -15.0,
+       false
+      ],
+      [
+       "CROSSING",
+       0.61,
+       -35.0,
+       false
+      ]
+     ]
+    },
+    {
+     "seed": 20041,
+     "enc": "CROSSING",
+     "last": [
+      [
+       "CROSSING",
+       2.98,
+       -2.1,
+       true
+      ],
+      [
+       "HEAD_ON",
+       2.55,
+       -1.8,
+       true
+      ],
+      [
+       "HEAD_ON",
+       2.12,
+       -1.4,
+       true
+      ],
+      [
+       "HEAD_ON",
+       1.68,
+       -15.0,
+       false
+      ],
+      [
+       "HEAD_ON",
+       1.25,
+       -15.0,
+       false
+      ],
+      [
+       "HEAD_ON",
+       0.83,
+       -35.0,
+       false
+      ]
+     ]
+    },
+    {
+     "seed": 20047,
+     "enc": "CROSSING",
+     "last": [
+      [
+       "CROSSING",
+       2.16,
+       -1.0,
+       true
+      ],
+      [
+       "CROSSING",
+       1.84,
+       -15.0,
+       false
+      ],
+      [
+       "CROSSING",
+       1.51,
+       -15.0,
+       false
+      ],
+      [
+       "CROSSING",
+       1.2,
+       -15.0,
+       false
+      ],
+      [
+       "CROSSING",
+       0.89,
+       -35.0,
+       false
+      ],
+      [
+       "CROSSING",
+       0.6,
+       -35.0,
+       false
+      ]
+     ]
+    },
+    {
+     "seed": 20055,
+     "enc": "HEAD_ON",
+     "last": [
+      [
+       "HEAD_ON",
+       3.62,
+       -0.9,
+       true
+      ],
+      [
+       "HEAD_ON",
+       3.06,
+       -15.0,
+       false
+      ],
+      [
+       "HEAD_ON",
+       2.5,
+       -15.0,
+       false
+      ],
+      [
+       "HEAD_ON",
+       1.94,
+       -15.0,
+       false
+      ],
+      [
+       "HEAD_ON",
+       1.39,
+       -15.0,
+       false
+      ],
+      [
+       "HEAD_ON",
+       0.85,
+       -35.0,
+       false
+      ]
+     ]
+    }
+   ],
+   "episodes_detail": [
+    {
+     "seed": 20000,
+     "success": true,
+     "collision": false,
+     "min_d": 2.5724,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 25
+    },
+    {
+     "seed": 20001,
+     "success": true,
+     "collision": false,
+     "min_d": 1.0665,
+     "enc": "HEAD_ON",
+     "blocked": 12,
+     "checks": 16
+    },
+    {
+     "seed": 20002,
+     "success": true,
+     "collision": false,
+     "min_d": 0.9619,
+     "enc": "CROSSING",
+     "blocked": 8,
+     "checks": 25
+    },
+    {
+     "seed": 20003,
+     "success": false,
+     "collision": false,
+     "min_d": 4.2914,
+     "enc": "OVERTAKING",
+     "blocked": 7,
+     "checks": 13
+    },
+    {
+     "seed": 20004,
+     "success": false,
+     "collision": false,
+     "min_d": 0.6755,
+     "enc": "HEAD_ON",
+     "blocked": 9,
+     "checks": 13
+    },
+    {
+     "seed": 20005,
+     "success": false,
+     "collision": false,
+     "min_d": 1.0246,
+     "enc": "CROSSING",
+     "blocked": 8,
+     "checks": 23
+    },
+    {
+     "seed": 20006,
+     "success": true,
+     "collision": false,
+     "min_d": 2.1527,
+     "enc": "OVERTAKING",
+     "blocked": 9,
+     "checks": 26
+    },
+    {
+     "seed": 20007,
+     "success": true,
+     "collision": false,
+     "min_d": 1.1509,
+     "enc": "HEAD_ON",
+     "blocked": 6,
+     "checks": 10
+    },
+    {
+     "seed": 20008,
+     "success": true,
+     "collision": false,
+     "min_d": 0.6118,
+     "enc": "CROSSING",
+     "blocked": 8,
+     "checks": 20
+    },
+    {
+     "seed": 20009,
+     "success": false,
+     "collision": false,
+     "min_d": 2.0344,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 27
+    },
+    {
+     "seed": 20010,
+     "success": false,
+     "collision": false,
+     "min_d": 1.2612,
+     "enc": "CROSSING",
+     "blocked": 14,
+     "checks": 19
+    },
+    {
+     "seed": 20011,
+     "success": false,
+     "collision": true,
+     "min_d": 0.4059,
+     "enc": "CROSSING",
+     "blocked": 3,
+     "checks": 8
+    },
+    {
+     "seed": 20012,
+     "success": true,
+     "collision": false,
+     "min_d": 2.3708,
+     "enc": "OVERTAKING",
+     "blocked": 7,
+     "checks": 32
+    },
+    {
+     "seed": 20013,
+     "success": true,
+     "collision": false,
+     "min_d": 0.717,
+     "enc": "HEAD_ON",
+     "blocked": 14,
+     "checks": 18
+    },
+    {
+     "seed": 20014,
+     "success": false,
+     "collision": true,
+     "min_d": 0.2511,
+     "enc": "CROSSING",
+     "blocked": 4,
+     "checks": 10
+    },
+    {
+     "seed": 20015,
+     "success": false,
+     "collision": false,
+     "min_d": 2.2699,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 26
+    },
+    {
+     "seed": 20016,
+     "success": false,
+     "collision": false,
+     "min_d": 1.1242,
+     "enc": "OVERTAKING",
+     "blocked": 2,
+     "checks": 7
+    },
+    {
+     "seed": 20017,
+     "success": true,
+     "collision": false,
+     "min_d": 1.4647,
+     "enc": "CROSSING",
+     "blocked": 2,
+     "checks": 10
+    },
+    {
+     "seed": 20018,
+     "success": true,
+     "collision": false,
+     "min_d": 2.1005,
+     "enc": "OVERTAKING",
+     "blocked": 18,
+     "checks": 31
+    },
+    {
+     "seed": 20019,
+     "success": true,
+     "collision": false,
+     "min_d": 1.9999,
+     "enc": "CROSSING",
+     "blocked": 13,
+     "checks": 18
+    },
+    {
+     "seed": 20020,
+     "success": false,
+     "collision": false,
+     "min_d": 0.5555,
+     "enc": "CROSSING",
+     "blocked": 13,
+     "checks": 33
+    },
+    {
+     "seed": 20021,
+     "success": false,
+     "collision": true,
+     "min_d": 0.3711,
+     "enc": "OVERTAKING",
+     "blocked": 4,
+     "checks": 19
+    },
+    {
+     "seed": 20022,
+     "success": false,
+     "collision": true,
+     "min_d": 0.3877,
+     "enc": "HEAD_ON",
+     "blocked": 10,
+     "checks": 10
+    },
+    {
+     "seed": 20023,
+     "success": false,
+     "collision": false,
+     "min_d": 0.889,
+     "enc": "CROSSING",
+     "blocked": 6,
+     "checks": 22
+    },
+    {
+     "seed": 20024,
+     "success": true,
+     "collision": false,
+     "min_d": 2.9113,
+     "enc": "OVERTAKING",
+     "blocked": 6,
+     "checks": 26
+    },
+    {
+     "seed": 20025,
+     "success": false,
+     "collision": false,
+     "min_d": 1.1914,
+     "enc": "OVERTAKING",
+     "blocked": 3,
+     "checks": 7
+    },
+    {
+     "seed": 20026,
+     "success": true,
+     "collision": false,
+     "min_d": 1.2266,
+     "enc": "HEAD_ON",
+     "blocked": 2,
+     "checks": 17
+    },
+    {
+     "seed": 20027,
+     "success": true,
+     "collision": false,
+     "min_d": 2.8436,
+     "enc": "OVERTAKING",
+     "blocked": 16,
+     "checks": 30
+    },
+    {
+     "seed": 20028,
+     "success": false,
+     "collision": false,
+     "min_d": 1.0821,
+     "enc": "CROSSING",
+     "blocked": 10,
+     "checks": 18
+    },
+    {
+     "seed": 20029,
+     "success": false,
+     "collision": false,
+     "min_d": 0.7612,
+     "enc": "CROSSING",
+     "blocked": 10,
+     "checks": 29
+    },
+    {
+     "seed": 20030,
+     "success": true,
+     "collision": false,
+     "min_d": 0.6154,
+     "enc": "OVERTAKING",
+     "blocked": 18,
+     "checks": 28
+    },
+    {
+     "seed": 20031,
+     "success": false,
+     "collision": true,
+     "min_d": 0.1473,
+     "enc": "HEAD_ON",
+     "blocked": 8,
+     "checks": 8
+    },
+    {
+     "seed": 20032,
+     "success": false,
+     "collision": true,
+     "min_d": 0.3373,
+     "enc": "CROSSING",
+     "blocked": 5,
+     "checks": 13
+    },
+    {
+     "seed": 20033,
+     "success": true,
+     "collision": false,
+     "min_d": 2.8596,
+     "enc": "OVERTAKING",
+     "blocked": 5,
+     "checks": 27
+    },
+    {
+     "seed": 20034,
+     "success": false,
+     "collision": false,
+     "min_d": 0.6824,
+     "enc": "HEAD_ON",
+     "blocked": 13,
+     "checks": 18
+    },
+    {
+     "seed": 20035,
+     "success": false,
+     "collision": true,
+     "min_d": 0.1946,
+     "enc": "CROSSING",
+     "blocked": 4,
+     "checks": 11
+    },
+    {
+     "seed": 20036,
+     "success": true,
+     "collision": false,
+     "min_d": 3.9057,
+     "enc": "OVERTAKING",
+     "blocked": 16,
+     "checks": 29
+    },
+    {
+     "seed": 20037,
+     "success": false,
+     "collision": false,
+     "min_d": 1.3915,
+     "enc": "HEAD_ON",
+     "blocked": 2,
+     "checks": 8
+    },
+    {
+     "seed": 20038,
+     "success": false,
+     "collision": false,
+     "min_d": 1.2393,
+     "enc": "CROSSING",
+     "blocked": 5,
+     "checks": 17
+    },
+    {
+     "seed": 20039,
+     "success": false,
+     "collision": false,
+     "min_d": 3.0183,
+     "enc": "OVERTAKING",
+     "blocked": 12,
+     "checks": 18
+    },
+    {
+     "seed": 20040,
+     "success": true,
+     "collision": false,
+     "min_d": 0.7787,
+     "enc": "HEAD_ON",
+     "blocked": 9,
+     "checks": 13
+    },
+    {
+     "seed": 20041,
+     "success": false,
+     "collision": true,
+     "min_d": 0.4632,
+     "enc": "CROSSING",
+     "blocked": 3,
+     "checks": 10
+    },
+    {
+     "seed": 20042,
+     "success": false,
+     "collision": false,
+     "min_d": 1.0527,
+     "enc": "OVERTAKING",
+     "blocked": 9,
+     "checks": 17
+    },
+    {
+     "seed": 20043,
+     "success": true,
+     "collision": false,
+     "min_d": 1.6503,
+     "enc": "OVERTAKING",
+     "blocked": 1,
+     "checks": 6
+    },
+    {
+     "seed": 20044,
+     "success": true,
+     "collision": false,
+     "min_d": 0.9013,
+     "enc": "HEAD_ON",
+     "blocked": 3,
+     "checks": 17
+    },
+    {
+     "seed": 20045,
+     "success": true,
+     "collision": false,
+     "min_d": 4.3235,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 19
+    },
+    {
+     "seed": 20046,
+     "success": false,
+     "collision": false,
+     "min_d": 1.0036,
+     "enc": "HEAD_ON",
+     "blocked": 3,
+     "checks": 11
+    },
+    {
+     "seed": 20047,
+     "success": false,
+     "collision": true,
+     "min_d": 0.3627,
+     "enc": "CROSSING",
+     "blocked": 5,
+     "checks": 14
+    },
+    {
+     "seed": 20048,
+     "success": true,
+     "collision": false,
+     "min_d": 1.0435,
+     "enc": "OVERTAKING",
+     "blocked": 12,
+     "checks": 21
+    },
+    {
+     "seed": 20049,
+     "success": true,
+     "collision": false,
+     "min_d": 1.8639,
+     "enc": "CROSSING",
+     "blocked": 12,
+     "checks": 15
+    },
+    {
+     "seed": 20050,
+     "success": false,
+     "collision": false,
+     "min_d": 0.5931,
+     "enc": "CROSSING",
+     "blocked": 5,
+     "checks": 15
+    },
+    {
+     "seed": 20051,
+     "success": true,
+     "collision": false,
+     "min_d": 3.9456,
+     "enc": "OVERTAKING",
+     "blocked": 4,
+     "checks": 19
+    },
+    {
+     "seed": 20052,
+     "success": false,
+     "collision": false,
+     "min_d": 1.4736,
+     "enc": "HEAD_ON",
+     "blocked": 13,
+     "checks": 20
+    },
+    {
+     "seed": 20053,
+     "success": false,
+     "collision": false,
+     "min_d": 0.5533,
+     "enc": "CROSSING",
+     "blocked": 12,
+     "checks": 28
+    },
+    {
+     "seed": 20054,
+     "success": true,
+     "collision": false,
+     "min_d": 0.741,
+     "enc": "OVERTAKING",
+     "blocked": 17,
+     "checks": 25
+    },
+    {
+     "seed": 20055,
+     "success": false,
+     "collision": true,
+     "min_d": 0.3499,
+     "enc": "HEAD_ON",
+     "blocked": 5,
+     "checks": 8
+    },
+    {
+     "seed": 20056,
+     "success": false,
+     "collision": true,
+     "min_d": 0.1783,
+     "enc": "CROSSING",
+     "blocked": 4,
+     "checks": 12
+    },
+    {
+     "seed": 20057,
+     "success": true,
+     "collision": false,
+     "min_d": 1.8154,
+     "enc": "OVERTAKING",
+     "blocked": 13,
+     "checks": 23
+    },
+    {
+     "seed": 20058,
+     "success": false,
+     "collision": true,
+     "min_d": 0.2028,
+     "enc": "HEAD_ON",
+     "blocked": 7,
+     "checks": 8
+    },
+    {
+     "seed": 20059,
+     "success": false,
+     "collision": true,
+     "min_d": 0.171,
+     "enc": "CROSSING",
+     "blocked": 4,
+     "checks": 12
+    },
+    {
+     "seed": 20060,
+     "success": true,
+     "collision": false,
+     "min_d": 3.0113,
+     "enc": "OVERTAKING",
+     "blocked": 6,
+     "checks": 26
+    },
+    {
+     "seed": 20061,
+     "success": false,
+     "collision": true,
+     "min_d": 0.4811,
+     "enc": "HEAD_ON",
+     "blocked": 5,
+     "checks": 8
+    },
+    {
+     "seed": 20062,
+     "success": false,
+     "collision": false,
+     "min_d": 0.9667,
+     "enc": "CROSSING",
+     "blocked": 12,
+     "checks": 31
+    },
+    {
+     "seed": 20063,
+     "success": true,
+     "collision": false,
+     "min_d": 3.17,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 27
+    },
+    {
+     "seed": 20064,
+     "success": false,
+     "collision": false,
+     "min_d": 1.9499,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 8
+    },
+    {
+     "seed": 20065,
+     "success": false,
+     "collision": false,
+     "min_d": 0.6974,
+     "enc": "CROSSING",
+     "blocked": 9,
+     "checks": 26
+    },
+    {
+     "seed": 20066,
+     "success": true,
+     "collision": false,
+     "min_d": 1.3972,
+     "enc": "CROSSING",
+     "blocked": 16,
+     "checks": 17
+    },
+    {
+     "seed": 20067,
+     "success": true,
+     "collision": false,
+     "min_d": 0.8887,
+     "enc": "HEAD_ON",
+     "blocked": 6,
+     "checks": 12
+    },
+    {
+     "seed": 20068,
+     "success": false,
+     "collision": true,
+     "min_d": 0.3869,
+     "enc": "CROSSING",
+     "blocked": 4,
+     "checks": 12
+    },
+    {
+     "seed": 20069,
+     "success": true,
+     "collision": false,
+     "min_d": 1.8875,
+     "enc": "OVERTAKING",
+     "blocked": 9,
+     "checks": 26
+    },
+    {
+     "seed": 20070,
+     "success": true,
+     "collision": false,
+     "min_d": 0.568,
+     "enc": "HEAD_ON",
+     "blocked": 8,
+     "checks": 12
+    },
+    {
+     "seed": 20071,
+     "success": true,
+     "collision": false,
+     "min_d": 1.0304,
+     "enc": "CROSSING",
+     "blocked": 20,
+     "checks": 38
+    },
+    {
+     "seed": 20072,
+     "success": true,
+     "collision": false,
+     "min_d": 3.8985,
+     "enc": "OVERTAKING",
+     "blocked": 15,
+     "checks": 29
+    },
+    {
+     "seed": 20073,
+     "success": true,
+     "collision": false,
+     "min_d": 1.3411,
+     "enc": "HEAD_ON",
+     "blocked": 4,
+     "checks": 9
+    },
+    {
+     "seed": 20074,
+     "success": true,
+     "collision": false,
+     "min_d": 0.7168,
+     "enc": "CROSSING",
+     "blocked": 3,
+     "checks": 17
+    },
+    {
+     "seed": 20075,
+     "success": true,
+     "collision": false,
+     "min_d": 4.23,
+     "enc": "OVERTAKING",
+     "blocked": 6,
+     "checks": 15
+    },
+    {
+     "seed": 20076,
+     "success": false,
+     "collision": false,
+     "min_d": 1.3785,
+     "enc": "OVERTAKING",
+     "blocked": 2,
+     "checks": 8
+    },
+    {
+     "seed": 20077,
+     "success": false,
+     "collision": true,
+     "min_d": 0.4989,
+     "enc": "CROSSING",
+     "blocked": 5,
+     "checks": 14
+    },
+    {
+     "seed": 20078,
+     "success": true,
+     "collision": false,
+     "min_d": 2.745,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 30
+    },
+    {
+     "seed": 20079,
+     "success": true,
+     "collision": false,
+     "min_d": 1.4996,
+     "enc": "CROSSING",
+     "blocked": 9,
+     "checks": 22
+    },
+    {
+     "seed": 20080,
+     "success": true,
+     "collision": false,
+     "min_d": 1.5569,
+     "enc": "CROSSING",
+     "blocked": 1,
+     "checks": 9
+    },
+    {
+     "seed": 20081,
+     "success": false,
+     "collision": false,
+     "min_d": 2.6811,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 25
+    },
+    {
+     "seed": 20082,
+     "success": false,
+     "collision": true,
+     "min_d": 0.2455,
+     "enc": "HEAD_ON",
+     "blocked": 8,
+     "checks": 8
+    },
+    {
+     "seed": 20083,
+     "success": false,
+     "collision": false,
+     "min_d": 1.5734,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 12
+    },
+    {
+     "seed": 20084,
+     "success": true,
+     "collision": false,
+     "min_d": 1.6002,
+     "enc": "OVERTAKING",
+     "blocked": 12,
+     "checks": 27
+    },
+    {
+     "seed": 20085,
+     "success": false,
+     "collision": false,
+     "min_d": 0.97,
+     "enc": "HEAD_ON",
+     "blocked": 6,
+     "checks": 14
+    },
+    {
+     "seed": 20086,
+     "success": false,
+     "collision": false,
+     "min_d": 0.8251,
+     "enc": "CROSSING",
+     "blocked": 4,
+     "checks": 18
+    },
+    {
+     "seed": 20087,
+     "success": false,
+     "collision": false,
+     "min_d": 0.6377,
+     "enc": "OVERTAKING",
+     "blocked": 11,
+     "checks": 27
+    },
+    {
+     "seed": 20088,
+     "success": false,
+     "collision": true,
+     "min_d": 0.4743,
+     "enc": "HEAD_ON",
+     "blocked": 5,
+     "checks": 9
+    },
+    {
+     "seed": 20089,
+     "success": false,
+     "collision": false,
+     "min_d": 0.6586,
+     "enc": "CROSSING",
+     "blocked": 17,
+     "checks": 29
+    },
+    {
+     "seed": 20090,
+     "success": true,
+     "collision": false,
+     "min_d": 2.505,
+     "enc": "OVERTAKING",
+     "blocked": 8,
+     "checks": 26
+    },
+    {
+     "seed": 20091,
+     "success": false,
+     "collision": false,
+     "min_d": 0.9294,
+     "enc": "HEAD_ON",
+     "blocked": 11,
+     "checks": 18
+    },
+    {
+     "seed": 20092,
+     "success": false,
+     "collision": true,
+     "min_d": 0.2896,
+     "enc": "CROSSING",
+     "blocked": 5,
+     "checks": 14
+    },
+    {
+     "seed": 20093,
+     "success": true,
+     "collision": false,
+     "min_d": 0.7505,
+     "enc": "OVERTAKING",
+     "blocked": 16,
+     "checks": 25
+    },
+    {
+     "seed": 20094,
+     "success": false,
+     "collision": false,
+     "min_d": 1.3767,
+     "enc": "OVERTAKING",
+     "blocked": 1,
+     "checks": 6
+    },
+    {
+     "seed": 20095,
+     "success": false,
+     "collision": false,
+     "min_d": 1.5324,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 9
+    },
+    {
+     "seed": 20096,
+     "success": false,
+     "collision": true,
+     "min_d": 0.39,
+     "enc": "OVERTAKING",
+     "blocked": 21,
+     "checks": 38
+    },
+    {
+     "seed": 20097,
+     "success": false,
+     "collision": false,
+     "min_d": 1.4427,
+     "enc": "CROSSING",
+     "blocked": 11,
+     "checks": 15
+    },
+    {
+     "seed": 20098,
+     "success": true,
+     "collision": false,
+     "min_d": 0.5912,
+     "enc": "CROSSING",
+     "blocked": 4,
+     "checks": 16
+    },
+    {
+     "seed": 20099,
+     "success": true,
+     "collision": false,
+     "min_d": 3.7221,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 26
+    },
+    {
+     "seed": 20100,
+     "success": true,
+     "collision": false,
+     "min_d": 2.2718,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 6
+    },
+    {
+     "seed": 20101,
+     "success": false,
+     "collision": true,
+     "min_d": 0.4288,
+     "enc": "CROSSING",
+     "blocked": 8,
+     "checks": 15
+    },
+    {
+     "seed": 20102,
+     "success": true,
+     "collision": false,
+     "min_d": 4.8831,
+     "enc": "OVERTAKING",
+     "blocked": 1,
+     "checks": 6
+    },
+    {
+     "seed": 20103,
+     "success": false,
+     "collision": true,
+     "min_d": 0.4652,
+     "enc": "HEAD_ON",
+     "blocked": 8,
+     "checks": 8
+    },
+    {
+     "seed": 20104,
+     "success": false,
+     "collision": false,
+     "min_d": 1.1013,
+     "enc": "CROSSING",
+     "blocked": 3,
+     "checks": 16
+    },
+    {
+     "seed": 20105,
+     "success": false,
+     "collision": true,
+     "min_d": 0.1657,
+     "enc": "OVERTAKING",
+     "blocked": 3,
+     "checks": 16
+    },
+    {
+     "seed": 20106,
+     "success": true,
+     "collision": false,
+     "min_d": 0.8836,
+     "enc": "HEAD_ON",
+     "blocked": 4,
+     "checks": 13
+    },
+    {
+     "seed": 20107,
+     "success": false,
+     "collision": false,
+     "min_d": 0.8285,
+     "enc": "CROSSING",
+     "blocked": 17,
+     "checks": 32
+    },
+    {
+     "seed": 20108,
+     "success": false,
+     "collision": false,
+     "min_d": 3.5127,
+     "enc": "OVERTAKING",
+     "blocked": 14,
+     "checks": 15
+    },
+    {
+     "seed": 20109,
+     "success": true,
+     "collision": false,
+     "min_d": 1.0697,
+     "enc": "HEAD_ON",
+     "blocked": 4,
+     "checks": 9
+    },
+    {
+     "seed": 20110,
+     "success": false,
+     "collision": false,
+     "min_d": 0.5445,
+     "enc": "CROSSING",
+     "blocked": 10,
+     "checks": 20
+    },
+    {
+     "seed": 20111,
+     "success": false,
+     "collision": true,
+     "min_d": 0.1638,
+     "enc": "OVERTAKING",
+     "blocked": 19,
+     "checks": 23
+    },
+    {
+     "seed": 20112,
+     "success": false,
+     "collision": false,
+     "min_d": 0.5981,
+     "enc": "HEAD_ON",
+     "blocked": 3,
+     "checks": 15
+    },
+    {
+     "seed": 20113,
+     "success": false,
+     "collision": false,
+     "min_d": 0.6552,
+     "enc": "CROSSING",
+     "blocked": 8,
+     "checks": 25
+    },
+    {
+     "seed": 20114,
+     "success": true,
+     "collision": false,
+     "min_d": 3.5181,
+     "enc": "OVERTAKING",
+     "blocked": 2,
+     "checks": 23
+    },
+    {
+     "seed": 20115,
+     "success": false,
+     "collision": false,
+     "min_d": 0.6788,
+     "enc": "HEAD_ON",
+     "blocked": 6,
+     "checks": 12
+    },
+    {
+     "seed": 20116,
+     "success": false,
+     "collision": false,
+     "min_d": 0.7012,
+     "enc": "CROSSING",
+     "blocked": 4,
+     "checks": 15
+    },
+    {
+     "seed": 20117,
+     "success": true,
+     "collision": false,
+     "min_d": 1.5975,
+     "enc": "OVERTAKING",
+     "blocked": 19,
+     "checks": 33
+    },
+    {
+     "seed": 20118,
+     "success": true,
+     "collision": false,
+     "min_d": 0.9738,
+     "enc": "HEAD_ON",
+     "blocked": 5,
+     "checks": 12
+    },
+    {
+     "seed": 20119,
+     "success": true,
+     "collision": false,
+     "min_d": 0.5037,
+     "enc": "CROSSING",
+     "blocked": 25,
+     "checks": 40
+    },
+    {
+     "seed": 20120,
+     "success": true,
+     "collision": false,
+     "min_d": 1.9882,
+     "enc": "OVERTAKING",
+     "blocked": 11,
+     "checks": 22
+    },
+    {
+     "seed": 20121,
+     "success": true,
+     "collision": false,
+     "min_d": 0.8394,
+     "enc": "HEAD_ON",
+     "blocked": 11,
+     "checks": 16
+    },
+    {
+     "seed": 20122,
+     "success": false,
+     "collision": true,
+     "min_d": 0.3084,
+     "enc": "CROSSING",
+     "blocked": 4,
+     "checks": 12
+    },
+    {
+     "seed": 20123,
+     "success": false,
+     "collision": false,
+     "min_d": 3.6768,
+     "enc": "OVERTAKING",
+     "blocked": 7,
+     "checks": 28
+    },
+    {
+     "seed": 20124,
+     "success": false,
+     "collision": false,
+     "min_d": 1.0552,
+     "enc": "CROSSING",
+     "blocked": 11,
+     "checks": 18
+    },
+    {
+     "seed": 20125,
+     "success": false,
+     "collision": false,
+     "min_d": 0.5384,
+     "enc": "CROSSING",
+     "blocked": 12,
+     "checks": 28
+    },
+    {
+     "seed": 20126,
+     "success": true,
+     "collision": false,
+     "min_d": 0.79,
+     "enc": "OVERTAKING",
+     "blocked": 29,
+     "checks": 36
+    },
+    {
+     "seed": 20127,
+     "success": false,
+     "collision": false,
+     "min_d": 2.4097,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 6
+    },
+    {
+     "seed": 20128,
+     "success": false,
+     "collision": true,
+     "min_d": 0.4289,
+     "enc": "CROSSING",
+     "blocked": 4,
+     "checks": 11
+    },
+    {
+     "seed": 20129,
+     "success": true,
+     "collision": false,
+     "min_d": 3.1643,
+     "enc": "OVERTAKING",
+     "blocked": 3,
+     "checks": 30
+    },
+    {
+     "seed": 20130,
+     "success": false,
+     "collision": false,
+     "min_d": 0.9121,
+     "enc": "HEAD_ON",
+     "blocked": 9,
+     "checks": 19
+    },
+    {
+     "seed": 20131,
+     "success": false,
+     "collision": true,
+     "min_d": 0.2593,
+     "enc": "CROSSING",
+     "blocked": 5,
+     "checks": 15
+    },
+    {
+     "seed": 20132,
+     "success": false,
+     "collision": false,
+     "min_d": 2.1857,
+     "enc": "OVERTAKING",
+     "blocked": 10,
+     "checks": 21
+    },
+    {
+     "seed": 20133,
+     "success": true,
+     "collision": false,
+     "min_d": 1.4154,
+     "enc": "CROSSING",
+     "blocked": 11,
+     "checks": 14
+    },
+    {
+     "seed": 20134,
+     "success": false,
+     "collision": true,
+     "min_d": 0.3837,
+     "enc": "CROSSING",
+     "blocked": 4,
+     "checks": 11
+    },
+    {
+     "seed": 20135,
+     "success": true,
+     "collision": false,
+     "min_d": 2.7778,
+     "enc": "OVERTAKING",
+     "blocked": 1,
+     "checks": 26
+    },
+    {
+     "seed": 20136,
+     "success": false,
+     "collision": false,
+     "min_d": 1.1045,
+     "enc": "HEAD_ON",
+     "blocked": 10,
+     "checks": 19
+    },
+    {
+     "seed": 20137,
+     "success": false,
+     "collision": false,
+     "min_d": 0.5846,
+     "enc": "CROSSING",
+     "blocked": 13,
+     "checks": 30
+    },
+    {
+     "seed": 20138,
+     "success": true,
+     "collision": false,
+     "min_d": 1.3422,
+     "enc": "OVERTAKING",
+     "blocked": 14,
+     "checks": 30
+    },
+    {
+     "seed": 20139,
+     "success": false,
+     "collision": false,
+     "min_d": 0.829,
+     "enc": "HEAD_ON",
+     "blocked": 8,
+     "checks": 18
+    },
+    {
+     "seed": 20140,
+     "success": true,
+     "collision": false,
+     "min_d": 1.5853,
+     "enc": "HEAD_ON",
+     "blocked": 0,
+     "checks": 13
+    },
+    {
+     "seed": 20141,
+     "success": true,
+     "collision": false,
+     "min_d": 3.3219,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 21
+    },
+    {
+     "seed": 20142,
+     "success": true,
+     "collision": false,
+     "min_d": 1.8078,
+     "enc": "CROSSING",
+     "blocked": 16,
+     "checks": 19
+    },
+    {
+     "seed": 20143,
+     "success": false,
+     "collision": true,
+     "min_d": 0.3837,
+     "enc": "CROSSING",
+     "blocked": 7,
+     "checks": 15
+    },
+    {
+     "seed": 20144,
+     "success": true,
+     "collision": false,
+     "min_d": 2.3603,
+     "enc": "OVERTAKING",
+     "blocked": 6,
+     "checks": 29
+    },
+    {
+     "seed": 20145,
+     "success": true,
+     "collision": false,
+     "min_d": 0.9677,
+     "enc": "HEAD_ON",
+     "blocked": 12,
+     "checks": 17
+    },
+    {
+     "seed": 20146,
+     "success": false,
+     "collision": true,
+     "min_d": 0.4475,
+     "enc": "CROSSING",
+     "blocked": 4,
+     "checks": 12
+    },
+    {
+     "seed": 20147,
+     "success": false,
+     "collision": true,
+     "min_d": 0.4846,
+     "enc": "OVERTAKING",
+     "blocked": 21,
+     "checks": 24
+    },
+    {
+     "seed": 20148,
+     "success": false,
+     "collision": false,
+     "min_d": 1.0771,
+     "enc": "CROSSING",
+     "blocked": 8,
+     "checks": 17
+    },
+    {
+     "seed": 20149,
+     "success": true,
+     "collision": false,
+     "min_d": 0.6861,
+     "enc": "CROSSING",
+     "blocked": 7,
+     "checks": 19
+    },
+    {
+     "seed": 20150,
+     "success": false,
+     "collision": false,
+     "min_d": 1.7491,
+     "enc": "OVERTAKING",
+     "blocked": 11,
+     "checks": 20
+    },
+    {
+     "seed": 20151,
+     "success": false,
+     "collision": true,
+     "min_d": 0.3924,
+     "enc": "HEAD_ON",
+     "blocked": 9,
+     "checks": 9
+    },
+    {
+     "seed": 20152,
+     "success": false,
+     "collision": false,
+     "min_d": 1.2888,
+     "enc": "CROSSING",
+     "blocked": 1,
+     "checks": 10
+    },
+    {
+     "seed": 20153,
+     "success": true,
+     "collision": false,
+     "min_d": 2.7467,
+     "enc": "OVERTAKING",
+     "blocked": 2,
+     "checks": 21
+    },
+    {
+     "seed": 20154,
+     "success": false,
+     "collision": false,
+     "min_d": 1.3164,
+     "enc": "OVERTAKING",
+     "blocked": 2,
+     "checks": 6
+    },
+    {
+     "seed": 20155,
+     "success": false,
+     "collision": false,
+     "min_d": 0.5411,
+     "enc": "CROSSING",
+     "blocked": 7,
+     "checks": 19
+    },
+    {
+     "seed": 20156,
+     "success": true,
+     "collision": false,
+     "min_d": 3.3545,
+     "enc": "OVERTAKING",
+     "blocked": 6,
+     "checks": 19
+    },
+    {
+     "seed": 20157,
+     "success": false,
+     "collision": true,
+     "min_d": 0.2333,
+     "enc": "HEAD_ON",
+     "blocked": 5,
+     "checks": 9
+    },
+    {
+     "seed": 20158,
+     "success": false,
+     "collision": false,
+     "min_d": 1.296,
+     "enc": "CROSSING",
+     "blocked": 7,
+     "checks": 22
+    },
+    {
+     "seed": 20159,
+     "success": true,
+     "collision": false,
+     "min_d": 0.5383,
+     "enc": "OVERTAKING",
+     "blocked": 23,
+     "checks": 33
+    },
+    {
+     "seed": 20160,
+     "success": true,
+     "collision": false,
+     "min_d": 0.9049,
+     "enc": "HEAD_ON",
+     "blocked": 14,
+     "checks": 20
+    },
+    {
+     "seed": 20161,
+     "success": true,
+     "collision": false,
+     "min_d": 1.4917,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 8
+    },
+    {
+     "seed": 20162,
+     "success": true,
+     "collision": false,
+     "min_d": 2.6485,
+     "enc": "OVERTAKING",
+     "blocked": 9,
+     "checks": 27
+    },
+    {
+     "seed": 20163,
+     "success": true,
+     "collision": false,
+     "min_d": 0.5281,
+     "enc": "HEAD_ON",
+     "blocked": 9,
+     "checks": 14
+    },
+    {
+     "seed": 20164,
+     "success": false,
+     "collision": true,
+     "min_d": 0.1486,
+     "enc": "CROSSING",
+     "blocked": 4,
+     "checks": 11
+    },
+    {
+     "seed": 20165,
+     "success": true,
+     "collision": false,
+     "min_d": 4.0581,
+     "enc": "OVERTAKING",
+     "blocked": 10,
+     "checks": 24
+    },
+    {
+     "seed": 20166,
+     "success": false,
+     "collision": false,
+     "min_d": 1.864,
+     "enc": "CROSSING",
+     "blocked": 12,
+     "checks": 14
+    },
+    {
+     "seed": 20167,
+     "success": false,
+     "collision": false,
+     "min_d": 0.8687,
+     "enc": "CROSSING",
+     "blocked": 13,
+     "checks": 28
+    },
+    {
+     "seed": 20168,
+     "success": true,
+     "collision": false,
+     "min_d": 1.91,
+     "enc": "OVERTAKING",
+     "blocked": 2,
+     "checks": 25
+    },
+    {
+     "seed": 20169,
+     "success": true,
+     "collision": false,
+     "min_d": 0.7098,
+     "enc": "HEAD_ON",
+     "blocked": 11,
+     "checks": 17
+    },
+    {
+     "seed": 20170,
+     "success": true,
+     "collision": false,
+     "min_d": 1.5099,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 12
+    },
+    {
+     "seed": 20171,
+     "success": true,
+     "collision": false,
+     "min_d": 2.4929,
+     "enc": "OVERTAKING",
+     "blocked": 4,
+     "checks": 28
+    },
+    {
+     "seed": 20172,
+     "success": false,
+     "collision": true,
+     "min_d": 0.3248,
+     "enc": "HEAD_ON",
+     "blocked": 4,
+     "checks": 10
+    },
+    {
+     "seed": 20173,
+     "success": false,
+     "collision": false,
+     "min_d": 1.7484,
+     "enc": "HEAD_ON",
+     "blocked": 3,
+     "checks": 15
+    },
+    {
+     "seed": 20174,
+     "success": true,
+     "collision": false,
+     "min_d": 2.4426,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 30
+    },
+    {
+     "seed": 20175,
+     "success": false,
+     "collision": false,
+     "min_d": 1.8335,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 7
+    },
+    {
+     "seed": 20176,
+     "success": true,
+     "collision": false,
+     "min_d": 1.1577,
+     "enc": "CROSSING",
+     "blocked": 2,
+     "checks": 13
+    },
+    {
+     "seed": 20177,
+     "success": true,
+     "collision": false,
+     "min_d": 2.143,
+     "enc": "OVERTAKING",
+     "blocked": 8,
+     "checks": 30
+    },
+    {
+     "seed": 20178,
+     "success": false,
+     "collision": false,
+     "min_d": 1.0663,
+     "enc": "HEAD_ON",
+     "blocked": 4,
+     "checks": 9
+    },
+    {
+     "seed": 20179,
+     "success": false,
+     "collision": false,
+     "min_d": 0.5476,
+     "enc": "CROSSING",
+     "blocked": 8,
+     "checks": 23
+    },
+    {
+     "seed": 20180,
+     "success": true,
+     "collision": false,
+     "min_d": 1.5004,
+     "enc": "OVERTAKING",
+     "blocked": 22,
+     "checks": 36
+    },
+    {
+     "seed": 20181,
+     "success": false,
+     "collision": false,
+     "min_d": 0.7162,
+     "enc": "HEAD_ON",
+     "blocked": 3,
+     "checks": 12
+    },
+    {
+     "seed": 20182,
+     "success": false,
+     "collision": false,
+     "min_d": 1.2468,
+     "enc": "CROSSING",
+     "blocked": 1,
+     "checks": 14
+    },
+    {
+     "seed": 20183,
+     "success": true,
+     "collision": false,
+     "min_d": 2.1382,
+     "enc": "OVERTAKING",
+     "blocked": 6,
+     "checks": 30
+    },
+    {
+     "seed": 20184,
+     "success": false,
+     "collision": true,
+     "min_d": 0.2904,
+     "enc": "HEAD_ON",
+     "blocked": 7,
+     "checks": 7
+    },
+    {
+     "seed": 20185,
+     "success": true,
+     "collision": false,
+     "min_d": 1.0617,
+     "enc": "CROSSING",
+     "blocked": 9,
+     "checks": 26
+    },
+    {
+     "seed": 20186,
+     "success": true,
+     "collision": false,
+     "min_d": 3.2506,
+     "enc": "OVERTAKING",
+     "blocked": 3,
+     "checks": 28
+    },
+    {
+     "seed": 20187,
+     "success": true,
+     "collision": false,
+     "min_d": 1.5555,
+     "enc": "OVERTAKING",
+     "blocked": 1,
+     "checks": 7
+    },
+    {
+     "seed": 20188,
+     "success": true,
+     "collision": false,
+     "min_d": 0.573,
+     "enc": "CROSSING",
+     "blocked": 9,
+     "checks": 21
+    },
+    {
+     "seed": 20189,
+     "success": true,
+     "collision": false,
+     "min_d": 4.2348,
+     "enc": "OVERTAKING",
+     "blocked": 2,
+     "checks": 16
+    },
+    {
+     "seed": 20190,
+     "success": false,
+     "collision": true,
+     "min_d": 0.4969,
+     "enc": "HEAD_ON",
+     "blocked": 7,
+     "checks": 7
+    },
+    {
+     "seed": 20191,
+     "success": false,
+     "collision": false,
+     "min_d": 0.5399,
+     "enc": "CROSSING",
+     "blocked": 9,
+     "checks": 23
+    },
+    {
+     "seed": 20192,
+     "success": true,
+     "collision": false,
+     "min_d": 1.9755,
+     "enc": "OVERTAKING",
+     "blocked": 13,
+     "checks": 25
+    },
+    {
+     "seed": 20193,
+     "success": true,
+     "collision": false,
+     "min_d": 0.7368,
+     "enc": "HEAD_ON",
+     "blocked": 7,
+     "checks": 13
+    },
+    {
+     "seed": 20194,
+     "success": false,
+     "collision": false,
+     "min_d": 0.5294,
+     "enc": "CROSSING",
+     "blocked": 10,
+     "checks": 30
+    },
+    {
+     "seed": 20195,
+     "success": true,
+     "collision": false,
+     "min_d": 1.6567,
+     "enc": "OVERTAKING",
+     "blocked": 12,
+     "checks": 28
+    },
+    {
+     "seed": 20196,
+     "success": false,
+     "collision": false,
+     "min_d": 2.1928,
+     "enc": "CROSSING",
+     "blocked": 14,
+     "checks": 18
+    },
+    {
+     "seed": 20197,
+     "success": false,
+     "collision": true,
+     "min_d": 0.4575,
+     "enc": "CROSSING",
+     "blocked": 3,
+     "checks": 10
+    },
+    {
+     "seed": 20198,
+     "success": true,
+     "collision": false,
+     "min_d": 4.0488,
+     "enc": "OVERTAKING",
+     "blocked": 2,
+     "checks": 17
+    },
+    {
+     "seed": 20199,
+     "success": false,
+     "collision": true,
+     "min_d": 0.0046,
+     "enc": "HEAD_ON",
+     "blocked": 5,
+     "checks": 9
+    },
+    {
+     "seed": 20200,
+     "success": false,
+     "collision": false,
+     "min_d": 1.0762,
+     "enc": "CROSSING",
+     "blocked": 7,
+     "checks": 25
+    },
+    {
+     "seed": 20201,
+     "success": true,
+     "collision": false,
+     "min_d": 4.3536,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 20
+    },
+    {
+     "seed": 20202,
+     "success": true,
+     "collision": false,
+     "min_d": 1.4313,
+     "enc": "OVERTAKING",
+     "blocked": 2,
+     "checks": 8
+    },
+    {
+     "seed": 20203,
+     "success": false,
+     "collision": true,
+     "min_d": 0.4662,
+     "enc": "CROSSING",
+     "blocked": 4,
+     "checks": 12
+    },
+    {
+     "seed": 20204,
+     "success": true,
+     "collision": false,
+     "min_d": 0.9309,
+     "enc": "OVERTAKING",
+     "blocked": 22,
+     "checks": 31
+    },
+    {
+     "seed": 20205,
+     "success": false,
+     "collision": false,
+     "min_d": 0.7626,
+     "enc": "HEAD_ON",
+     "blocked": 10,
+     "checks": 21
+    },
+    {
+     "seed": 20206,
+     "success": false,
+     "collision": true,
+     "min_d": 0.2787,
+     "enc": "CROSSING",
+     "blocked": 4,
+     "checks": 11
+    },
+    {
+     "seed": 20207,
+     "success": true,
+     "collision": false,
+     "min_d": 2.7492,
+     "enc": "OVERTAKING",
+     "blocked": 12,
+     "checks": 18
+    },
+    {
+     "seed": 20208,
+     "success": true,
+     "collision": false,
+     "min_d": 1.4876,
+     "enc": "CROSSING",
+     "blocked": 12,
+     "checks": 15
+    },
+    {
+     "seed": 20209,
+     "success": false,
+     "collision": true,
+     "min_d": 0.4766,
+     "enc": "CROSSING",
+     "blocked": 4,
+     "checks": 12
+    },
+    {
+     "seed": 20210,
+     "success": false,
+     "collision": false,
+     "min_d": 2.9365,
+     "enc": "OVERTAKING",
+     "blocked": 12,
+     "checks": 19
+    },
+    {
+     "seed": 20211,
+     "success": false,
+     "collision": false,
+     "min_d": 2.2846,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 6
+    },
+    {
+     "seed": 20212,
+     "success": true,
+     "collision": false,
+     "min_d": 0.8756,
+     "enc": "CROSSING",
+     "blocked": 14,
+     "checks": 28
+    },
+    {
+     "seed": 20213,
+     "success": true,
+     "collision": false,
+     "min_d": 0.8629,
+     "enc": "OVERTAKING",
+     "blocked": 24,
+     "checks": 30
+    },
+    {
+     "seed": 20214,
+     "success": false,
+     "collision": false,
+     "min_d": 1.1633,
+     "enc": "CROSSING",
+     "blocked": 6,
+     "checks": 17
+    },
+    {
+     "seed": 20215,
+     "success": false,
+     "collision": true,
+     "min_d": 0.3671,
+     "enc": "CROSSING",
+     "blocked": 4,
+     "checks": 12
+    },
+    {
+     "seed": 20216,
+     "success": true,
+     "collision": false,
+     "min_d": 2.1017,
+     "enc": "OVERTAKING",
+     "blocked": 5,
+     "checks": 29
+    },
+    {
+     "seed": 20217,
+     "success": false,
+     "collision": true,
+     "min_d": 0.2747,
+     "enc": "HEAD_ON",
+     "blocked": 8,
+     "checks": 8
+    },
+    {
+     "seed": 20218,
+     "success": false,
+     "collision": false,
+     "min_d": 1.5036,
+     "enc": "CROSSING",
+     "blocked": 0,
+     "checks": 9
+    },
+    {
+     "seed": 20219,
+     "success": true,
+     "collision": false,
+     "min_d": 1.6362,
+     "enc": "OVERTAKING",
+     "blocked": 13,
+     "checks": 30
+    },
+    {
+     "seed": 20220,
+     "success": false,
+     "collision": false,
+     "min_d": 1.5413,
+     "enc": "OVERTAKING",
+     "blocked": 2,
+     "checks": 8
+    },
+    {
+     "seed": 20221,
+     "success": false,
+     "collision": true,
+     "min_d": 0.1985,
+     "enc": "CROSSING",
+     "blocked": 5,
+     "checks": 14
+    },
+    {
+     "seed": 20222,
+     "success": true,
+     "collision": false,
+     "min_d": 2.4792,
+     "enc": "OVERTAKING",
+     "blocked": 5,
+     "checks": 28
+    },
+    {
+     "seed": 20223,
+     "success": false,
+     "collision": true,
+     "min_d": 0.3673,
+     "enc": "HEAD_ON",
+     "blocked": 1,
+     "checks": 6
+    },
+    {
+     "seed": 20224,
+     "success": false,
+     "collision": true,
+     "min_d": 0.367,
+     "enc": "CROSSING",
+     "blocked": 5,
+     "checks": 13
+    },
+    {
+     "seed": 20225,
+     "success": true,
+     "collision": false,
+     "min_d": 4.666,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 11
+    },
+    {
+     "seed": 20226,
+     "success": false,
+     "collision": false,
+     "min_d": 1.7412,
+     "enc": "OVERTAKING",
+     "blocked": 1,
+     "checks": 8
+    },
+    {
+     "seed": 20227,
+     "success": false,
+     "collision": false,
+     "min_d": 0.8668,
+     "enc": "CROSSING",
+     "blocked": 4,
+     "checks": 17
+    },
+    {
+     "seed": 20228,
+     "success": true,
+     "collision": false,
+     "min_d": 3.9604,
+     "enc": "OVERTAKING",
+     "blocked": 3,
+     "checks": 20
+    },
+    {
+     "seed": 20229,
+     "success": true,
+     "collision": false,
+     "min_d": 1.6718,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 7
+    },
+    {
+     "seed": 20230,
+     "success": false,
+     "collision": true,
+     "min_d": 0.4089,
+     "enc": "CROSSING",
+     "blocked": 3,
+     "checks": 10
+    },
+    {
+     "seed": 20231,
+     "success": true,
+     "collision": false,
+     "min_d": 1.4448,
+     "enc": "OVERTAKING",
+     "blocked": 17,
+     "checks": 25
+    },
+    {
+     "seed": 20232,
+     "success": true,
+     "collision": false,
+     "min_d": 0.9022,
+     "enc": "HEAD_ON",
+     "blocked": 14,
+     "checks": 17
+    },
+    {
+     "seed": 20233,
+     "success": false,
+     "collision": false,
+     "min_d": 1.0671,
+     "enc": "CROSSING",
+     "blocked": 16,
+     "checks": 31
+    },
+    {
+     "seed": 20234,
+     "success": false,
+     "collision": false,
+     "min_d": 1.9655,
+     "enc": "OVERTAKING",
+     "blocked": 2,
+     "checks": 27
+    },
+    {
+     "seed": 20235,
+     "success": true,
+     "collision": false,
+     "min_d": 0.7159,
+     "enc": "HEAD_ON",
+     "blocked": 11,
+     "checks": 19
+    },
+    {
+     "seed": 20236,
+     "success": false,
+     "collision": false,
+     "min_d": 0.7134,
+     "enc": "CROSSING",
+     "blocked": 11,
+     "checks": 29
+    },
+    {
+     "seed": 20237,
+     "success": false,
+     "collision": false,
+     "min_d": 1.0206,
+     "enc": "OVERTAKING",
+     "blocked": 11,
+     "checks": 29
+    },
+    {
+     "seed": 20238,
+     "success": false,
+     "collision": false,
+     "min_d": 2.208,
+     "enc": "CROSSING",
+     "blocked": 8,
+     "checks": 19
+    },
+    {
+     "seed": 20239,
+     "success": false,
+     "collision": true,
+     "min_d": 0.1317,
+     "enc": "CROSSING",
+     "blocked": 3,
+     "checks": 9
+    },
+    {
+     "seed": 20240,
+     "success": false,
+     "collision": true,
+     "min_d": 0.2213,
+     "enc": "OVERTAKING",
+     "blocked": 19,
+     "checks": 24
+    },
+    {
+     "seed": 20241,
+     "success": true,
+     "collision": false,
+     "min_d": 1.6379,
+     "enc": "CROSSING",
+     "blocked": 12,
+     "checks": 15
+    },
+    {
+     "seed": 20242,
+     "success": false,
+     "collision": false,
+     "min_d": 1.0254,
+     "enc": "CROSSING",
+     "blocked": 5,
+     "checks": 23
+    },
+    {
+     "seed": 20243,
+     "success": true,
+     "collision": false,
+     "min_d": 1.2074,
+     "enc": "OVERTAKING",
+     "blocked": 14,
+     "checks": 23
+    },
+    {
+     "seed": 20244,
+     "success": false,
+     "collision": false,
+     "min_d": 1.2347,
+     "enc": "CROSSING",
+     "blocked": 16,
+     "checks": 24
+    },
+    {
+     "seed": 20245,
+     "success": true,
+     "collision": false,
+     "min_d": 1.1378,
+     "enc": "CROSSING",
+     "blocked": 2,
+     "checks": 16
+    },
+    {
+     "seed": 20246,
+     "success": true,
+     "collision": false,
+     "min_d": 2.3494,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 21
+    },
+    {
+     "seed": 20247,
+     "success": true,
+     "collision": false,
+     "min_d": 1.9731,
+     "enc": "CROSSING",
+     "blocked": 13,
+     "checks": 18
+    },
+    {
+     "seed": 20248,
+     "success": false,
+     "collision": true,
+     "min_d": 0.4622,
+     "enc": "CROSSING",
+     "blocked": 4,
+     "checks": 9
+    },
+    {
+     "seed": 20249,
+     "success": true,
+     "collision": false,
+     "min_d": 5.1415,
+     "enc": "NONE",
+     "blocked": 0,
+     "checks": 0
+    },
+    {
+     "seed": 20250,
+     "success": true,
+     "collision": false,
+     "min_d": 0.8097,
+     "enc": "HEAD_ON",
+     "blocked": 11,
+     "checks": 17
+    },
+    {
+     "seed": 20251,
+     "success": false,
+     "collision": false,
+     "min_d": 0.5848,
+     "enc": "CROSSING",
+     "blocked": 6,
+     "checks": 20
+    },
+    {
+     "seed": 20252,
+     "success": true,
+     "collision": false,
+     "min_d": 4.4763,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 17
+    },
+    {
+     "seed": 20253,
+     "success": false,
+     "collision": true,
+     "min_d": 0.2205,
+     "enc": "HEAD_ON",
+     "blocked": 3,
+     "checks": 8
+    },
+    {
+     "seed": 20254,
+     "success": true,
+     "collision": false,
+     "min_d": 0.9333,
+     "enc": "CROSSING",
+     "blocked": 3,
+     "checks": 10
+    },
+    {
+     "seed": 20255,
+     "success": true,
+     "collision": false,
+     "min_d": 1.309,
+     "enc": "OVERTAKING",
+     "blocked": 11,
+     "checks": 28
+    },
+    {
+     "seed": 20256,
+     "success": true,
+     "collision": false,
+     "min_d": 1.1706,
+     "enc": "HEAD_ON",
+     "blocked": 2,
+     "checks": 12
+    },
+    {
+     "seed": 20257,
+     "success": false,
+     "collision": false,
+     "min_d": 0.7726,
+     "enc": "CROSSING",
+     "blocked": 7,
+     "checks": 25
+    },
+    {
+     "seed": 20258,
+     "success": true,
+     "collision": false,
+     "min_d": 3.351,
+     "enc": "OVERTAKING",
+     "blocked": 6,
+     "checks": 26
+    },
+    {
+     "seed": 20259,
+     "success": false,
+     "collision": true,
+     "min_d": 0.1758,
+     "enc": "HEAD_ON",
+     "blocked": 6,
+     "checks": 9
+    },
+    {
+     "seed": 20260,
+     "success": false,
+     "collision": true,
+     "min_d": 0.4986,
+     "enc": "CROSSING",
+     "blocked": 3,
+     "checks": 11
+    },
+    {
+     "seed": 20261,
+     "success": true,
+     "collision": false,
+     "min_d": 1.0456,
+     "enc": "OVERTAKING",
+     "blocked": 22,
+     "checks": 34
+    },
+    {
+     "seed": 20262,
+     "success": true,
+     "collision": false,
+     "min_d": 1.6664,
+     "enc": "CROSSING",
+     "blocked": 13,
+     "checks": 15
+    },
+    {
+     "seed": 20263,
+     "success": false,
+     "collision": false,
+     "min_d": 0.8779,
+     "enc": "CROSSING",
+     "blocked": 14,
+     "checks": 30
+    },
+    {
+     "seed": 20264,
+     "success": false,
+     "collision": false,
+     "min_d": 3.5366,
+     "enc": "OVERTAKING",
+     "blocked": 9,
+     "checks": 19
+    },
+    {
+     "seed": 20265,
+     "success": false,
+     "collision": false,
+     "min_d": 0.7005,
+     "enc": "HEAD_ON",
+     "blocked": 7,
+     "checks": 19
+    },
+    {
+     "seed": 20266,
+     "success": false,
+     "collision": false,
+     "min_d": 1.3253,
+     "enc": "CROSSING",
+     "blocked": 10,
+     "checks": 27
+    },
+    {
+     "seed": 20267,
+     "success": false,
+     "collision": false,
+     "min_d": 2.5344,
+     "enc": "OVERTAKING",
+     "blocked": 8,
+     "checks": 19
+    },
+    {
+     "seed": 20268,
+     "success": true,
+     "collision": false,
+     "min_d": 2.0609,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 6
+    },
+    {
+     "seed": 20269,
+     "success": false,
+     "collision": true,
+     "min_d": 0.3118,
+     "enc": "CROSSING",
+     "blocked": 3,
+     "checks": 10
+    },
+    {
+     "seed": 20270,
+     "success": false,
+     "collision": false,
+     "min_d": 1.663,
+     "enc": "OVERTAKING",
+     "blocked": 12,
+     "checks": 29
+    },
+    {
+     "seed": 20271,
+     "success": false,
+     "collision": false,
+     "min_d": 0.8541,
+     "enc": "HEAD_ON",
+     "blocked": 3,
+     "checks": 13
+    },
+    {
+     "seed": 20272,
+     "success": false,
+     "collision": true,
+     "min_d": 0.4428,
+     "enc": "CROSSING",
+     "blocked": 3,
+     "checks": 11
+    },
+    {
+     "seed": 20273,
+     "success": true,
+     "collision": false,
+     "min_d": 4.453,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 14
+    },
+    {
+     "seed": 20274,
+     "success": false,
+     "collision": false,
+     "min_d": 1.8543,
+     "enc": "OVERTAKING",
+     "blocked": 2,
+     "checks": 11
+    },
+    {
+     "seed": 20275,
+     "success": false,
+     "collision": true,
+     "min_d": 0.2545,
+     "enc": "CROSSING",
+     "blocked": 5,
+     "checks": 14
+    },
+    {
+     "seed": 20276,
+     "success": true,
+     "collision": false,
+     "min_d": 1.3197,
+     "enc": "OVERTAKING",
+     "blocked": 20,
+     "checks": 27
+    },
+    {
+     "seed": 20277,
+     "success": false,
+     "collision": false,
+     "min_d": 0.8883,
+     "enc": "HEAD_ON",
+     "blocked": 8,
+     "checks": 18
+    },
+    {
+     "seed": 20278,
+     "success": false,
+     "collision": true,
+     "min_d": 0.4323,
+     "enc": "CROSSING",
+     "blocked": 3,
+     "checks": 10
+    },
+    {
+     "seed": 20279,
+     "success": true,
+     "collision": false,
+     "min_d": 2.3019,
+     "enc": "OVERTAKING",
+     "blocked": 17,
+     "checks": 30
+    },
+    {
+     "seed": 20280,
+     "success": false,
+     "collision": false,
+     "min_d": 2.1525,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 7
+    },
+    {
+     "seed": 20281,
+     "success": false,
+     "collision": false,
+     "min_d": 0.689,
+     "enc": "CROSSING",
+     "blocked": 5,
+     "checks": 19
+    },
+    {
+     "seed": 20282,
+     "success": true,
+     "collision": false,
+     "min_d": 1.3329,
+     "enc": "OVERTAKING",
+     "blocked": 21,
+     "checks": 35
+    },
+    {
+     "seed": 20283,
+     "success": false,
+     "collision": false,
+     "min_d": 1.408,
+     "enc": "HEAD_ON",
+     "blocked": 12,
+     "checks": 18
+    },
+    {
+     "seed": 20284,
+     "success": true,
+     "collision": false,
+     "min_d": 0.8024,
+     "enc": "CROSSING",
+     "blocked": 3,
+     "checks": 16
+    },
+    {
+     "seed": 20285,
+     "success": true,
+     "collision": false,
+     "min_d": 1.7185,
+     "enc": "CROSSING",
+     "blocked": 12,
+     "checks": 17
+    },
+    {
+     "seed": 20286,
+     "success": false,
+     "collision": false,
+     "min_d": 2.3111,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 7
+    },
+    {
+     "seed": 20287,
+     "success": false,
+     "collision": true,
+     "min_d": 0.2514,
+     "enc": "CROSSING",
+     "blocked": 3,
+     "checks": 9
+    },
+    {
+     "seed": 20288,
+     "success": true,
+     "collision": false,
+     "min_d": 2.1521,
+     "enc": "OVERTAKING",
+     "blocked": 22,
+     "checks": 31
+    },
+    {
+     "seed": 20289,
+     "success": false,
+     "collision": true,
+     "min_d": 0.1725,
+     "enc": "HEAD_ON",
+     "blocked": 3,
+     "checks": 8
+    },
+    {
+     "seed": 20290,
+     "success": false,
+     "collision": true,
+     "min_d": 0.1685,
+     "enc": "CROSSING",
+     "blocked": 4,
+     "checks": 11
+    },
+    {
+     "seed": 20291,
+     "success": true,
+     "collision": false,
+     "min_d": 1.8074,
+     "enc": "OVERTAKING",
+     "blocked": 4,
+     "checks": 24
+    },
+    {
+     "seed": 20292,
+     "success": false,
+     "collision": false,
+     "min_d": 2.2306,
+     "enc": "CROSSING",
+     "blocked": 15,
+     "checks": 20
+    },
+    {
+     "seed": 20293,
+     "success": false,
+     "collision": false,
+     "min_d": 0.7579,
+     "enc": "CROSSING",
+     "blocked": 25,
+     "checks": 39
+    },
+    {
+     "seed": 20294,
+     "success": true,
+     "collision": false,
+     "min_d": 2.6602,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 22
+    },
+    {
+     "seed": 20295,
+     "success": true,
+     "collision": false,
+     "min_d": 0.5521,
+     "enc": "HEAD_ON",
+     "blocked": 13,
+     "checks": 20
+    },
+    {
+     "seed": 20296,
+     "success": false,
+     "collision": true,
+     "min_d": 0.266,
+     "enc": "CROSSING",
+     "blocked": 4,
+     "checks": 12
+    },
+    {
+     "seed": 20297,
+     "success": false,
+     "collision": false,
+     "min_d": 1.8688,
+     "enc": "OVERTAKING",
+     "blocked": 3,
+     "checks": 26
+    },
+    {
+     "seed": 20298,
+     "success": false,
+     "collision": false,
+     "min_d": 2.4923,
+     "enc": "OVERTAKING",
+     "blocked": 0,
+     "checks": 7
+    },
+    {
+     "seed": 20299,
+     "success": false,
+     "collision": true,
+     "min_d": 0.4939,
+     "enc": "CROSSING",
+     "blocked": 3,
+     "checks": 9
+    }
+   ]
+  }
+ }
+}

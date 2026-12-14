@@ -69,4 +69,17 @@ fraction in give-way situations, Z3 time per check (mean, p99).
 
 ## Change log
 
-(none yet)
+- 14 Dec 2026, before results: the harness now saves per-episode outcomes
+  (needed for the paired McNemar test). The first C0/C1 run, which matched
+  `misc/ppo_oldmmg.json` on every count, saved summaries only; it was rerun
+  and matched again.
+- 14 Dec 2026, before results: "close encounter" for the primary metric
+  is realised minimum separation < 5 L. The paper's 74 counts episodes whose
+  first classification inside 5 L was not SAFE; the two definitions give
+  79 and 74 on the uniform set.
+- 14 Dec 2026, before results: C3 parameters fixed at R_ACT = 10 L,
+  D_SAFE = 2 L, T_H = 30, R_17B = 3 L, DELTA_MIN = 20 deg
+  (safety/cpa_supervisor.py). C4 = LOS heading controller + C3 supervisor.
+- 14 Dec 2026: `tests/test_mmg.py` no longer opens a plot window and now
+  asserts the turning diameter, marked xfail (strict) because the plant
+  gives 1.61 L (corrected) / 0.44 L (training-time) against 2.97 L.
