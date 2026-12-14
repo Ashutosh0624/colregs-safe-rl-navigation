@@ -63,15 +63,20 @@ class MMGModel:
         next_state = model.step(state, delta_c=10.0)
     """
 
-    def __init__(self):
+    def __init__(self, rudder_inflow_fix: bool = True):
         """
         Initialize MMG model.
 
         All KCS ship constants are imported from
         ship_dynamics/constants.py (Tables 3-6).
-        No additional parameters required.
+
+        Args:
+            rudder_inflow_fix: True (default) uses the standard MMG rudder
+                inflow u_R = u * eps * (1 - w) * sqrt(...). False reproduces
+                the training-time plant, which lacked the surge factor u
+                (needed to evaluate the policy on the plant it was trained on).
         """
-        pass
+        self.rudder_inflow_fix = rudder_inflow_fix
 
     def hull_forces(self,
                     u: float,
@@ -247,7 +252,8 @@ class MMGModel:
         slipstream = eta * (1.0 + kappa * (prop_term - 1.0))**2
         slipstream = max(slipstream, 0.0)
 
-        uR = u * epsilon * (1.0 - w) * np.sqrt(
+        u_factor = u if self.rudder_inflow_fix else 1.0
+        uR = u_factor * epsilon * (1.0 - w) * np.sqrt(
             slipstream + (1.0 - eta)
         )
 

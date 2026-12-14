@@ -61,14 +61,25 @@ class COLREGSSafetyVerifier:
     STARBOARD_OVERRIDE  = -15.0   # 15° starboard
     STANDBY_ACTION      =   0.0   # maintain course
 
-    def __init__(self, verbose: bool = False):
+    SPECS = ('v0', 'v1')
+
+    def __init__(self, verbose: bool = False, spec: str = 'v0'):
         """
         Initialize Z3 safety verifier.
 
         Args:
             verbose: Print verification details each step
+            spec:    'v0' = original encoding (kept unchanged so earlier
+                     results reproduce; it requires PORT turns in head-on and
+                     crossing, see docs/spec_v1.md).
+                     'v1' = corrected encoding: starboard turns (delta > 0),
+                     aspect-based situation classes, stand-on roles
+                     (Rules 13-17). Use classify() to get the v1 situation.
         """
+        if spec not in self.SPECS:
+            raise ValueError(f"spec must be one of {self.SPECS}")
         self.verbose  = verbose
+        self.spec     = spec
 
         # Statistics
         self.total_checks     = 0
@@ -155,6 +166,77 @@ class COLREGSSafetyVerifier:
         )
         return Implies(is_critical, must_act_hard)
 
+    # ── v1: CORRECTED SPECIFICATION ───────────────────────────
+    # Sign convention (checked in tests/test_colregs_spec.py):
+    #   positive rudder -> positive yaw rate -> starboard turn;
+    #   positive relative bearing -> intruder on the starboard side.
+    #
+    # v1 situation classes (own-ship view), from relative bearing beta of
+    # the intruder and aspect alpha (bearing of own ship seen from the
+    # intruder, relative to the intruder's heading):
+    #   HEAD_ON      |beta| < 15 deg and |alpha| < 15 deg      Rule 14: give-way, starboard
+    #   OVERTAKING   |alpha| > 112.5 deg (own ship astern of it)  Rule 13: own ship keeps clear
+    #   OVERTAKEN    |beta| > 112.5 deg (intruder astern)      Rule 17: own ship stands on
+    #   CROSSING     0 < beta < 112.5 deg                      Rule 15: give-way, starboard
+    #   CROSSING_SO  -112.5 < beta < 0 deg                     Rule 17: own ship stands on
+    # Rule 8 / 17(b) close-quarters constraint (d < 2 L -> |delta| > 10)
+    # is kept from v0 and applies in every class.
+    # Rules apply only while the ships are closing (range rate < 0); once
+    # the range opens the vessels are past and clear and the class is SAFE.
+    # Without this, a vessel just passed is misread as OVERTAKING.
+
+    V1_GIVE_WAY_STBD = ('HEAD_ON', 'CROSSING')
+    V1_STAND_ON      = ('OVERTAKEN', 'CROSSING_SO')
+
+    def classify(self, own_x, own_y, own_psi, int_x, int_y, int_psi,
+                 own_u=None, int_u=None) -> str:
+        """v1 COLREGs situation from geometry (positions in L, angles in rad).
+        If own_u and int_u are given, an opening range returns SAFE."""
+        dx, dy = int_x - own_x, int_y - own_y
+        d = float(np.hypot(dx, dy))
+        if d < 0.5:
+            return 'COLLISION'
+        if d > self.SAFE_DISTANCE:
+            return 'SAFE'
+        if own_u is not None and int_u is not None:
+            rvx = int_u * np.cos(int_psi) - own_u * np.cos(own_psi)
+            rvy = int_u * np.sin(int_psi) - own_u * np.sin(own_psi)
+            if dx * rvx + dy * rvy >= 0.0:      # range not decreasing
+                return 'SAFE'
+        wrap = lambda a: float(np.arctan2(np.sin(a), np.cos(a)))
+        beta  = wrap(np.arctan2(dy, dx) - own_psi)          # intruder from own ship
+        alpha = wrap(np.arctan2(-dy, -dx) - int_psi)        # own ship from intruder
+        if abs(beta) < self.HEAD_ON_THRESHOLD and abs(alpha) < self.HEAD_ON_THRESHOLD:
+            return 'HEAD_ON'
+        if abs(alpha) > self.OVERTAKING_THRESHOLD:
+            return 'OVERTAKING'
+        if abs(beta) > self.OVERTAKING_THRESHOLD:
+            return 'OVERTAKEN'
+        return 'CROSSING' if beta > 0 else 'CROSSING_SO'
+
+    def _v1_constraints(self, situation: str) -> list:
+        """v1 obligations for a classified situation, as Z3 formulas."""
+        cs = []
+        if situation in self.V1_GIVE_WAY_STBD:
+            cs.append(self._delta_c > 0)                      # alter to starboard
+        elif situation == 'OVERTAKING':
+            cs.append(Or(self._delta_c > 5.0, self._delta_c < -5.0))  # keep clear
+        # stand-on classes: no turn obligation beyond close quarters
+        cs.append(Implies(self._d_int < 2.0,
+                          Or(self._delta_c > 10.0, self._delta_c < -10.0)))
+        return cs
+
+    def _v1_override(self, situation: str, bearing: float, d_int: float) -> float:
+        if d_int < 1.0:
+            return +35.0                     # hard starboard, Rule 17(b)/(c)
+        if situation in self.V1_GIVE_WAY_STBD:
+            return +15.0                     # starboard
+        if situation == 'OVERTAKING':
+            return -15.0 if bearing > 0 else +15.0   # turn away from it
+        if d_int < 2.0:
+            return +15.0                     # close quarters, stand-on: starboard
+        return self.STANDBY_ACTION
+
     def _get_all_constraints(self) -> list:
         """Return all COLREGS constraints as Z3 formulas."""
         return [
@@ -207,7 +289,10 @@ class COLREGSSafetyVerifier:
         s.add(self._d_int    == d_int)
 
         # Add COLREGS constraints
-        constraints = self._get_all_constraints()
+        if self.spec == 'v1':
+            constraints = self._v1_constraints(situation)
+        else:
+            constraints = self._get_all_constraints()
         for c in constraints:
             s.add(c)
 
@@ -228,7 +313,10 @@ class COLREGSSafetyVerifier:
         else:
             # Action UNSAFE — compute override
             self.override_count += 1
-            safe_action = self._compute_override(situation, bearing, d_int)
+            if self.spec == 'v1':
+                safe_action = self._v1_override(situation, bearing, d_int)
+            else:
+                safe_action = self._compute_override(situation, bearing, d_int)
 
             if self.verbose:
                 print(f"  Z3 ❌ UNSAFE | {situation:10s} | "
