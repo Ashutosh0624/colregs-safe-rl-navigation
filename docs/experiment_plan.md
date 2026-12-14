@@ -83,3 +83,23 @@ fraction in give-way situations, Z3 time per check (mean, p99).
 - 14 Dec 2026: `tests/test_mmg.py` no longer opens a plot window and now
   asserts the turning diameter, marked xfail (strict) because the plant
   gives 1.61 L (corrected) / 0.44 L (training-time) against 2.97 L.
+
+## Exploratory analysis (after results, not pre-registered)
+
+C3 raised head-on collisions on the stratified set from 18 to 27, with no
+episode colliding under both C0 and C3. Tracing the 27 C3 collisions
+(supervisor override flag, not action clipping): in all 27 the first
+override was in a HEAD_ON situation with the intruder fine on the
+starboard bow (+1 to +12 deg), and DCPA fell after the override. Split by
+starboard vs port bow at the start (`runs/diagnose_headon.py`):
+
+| Intruder at start | n | C0 collisions | C3 collisions | Fisher p |
+|---|---|---|---|---|
+| starboard bow | 45 | 6 | 25 | 4.5e-05 |
+| port bow | 55 | 12 | 2 | 0.008 |
+
+Mechanism: when the ships would pass starboard-to-starboard, the policy
+keeps that passing; the supervisor's fixed +20 deg starboard override
+turns own ship across the intruder's bow. The supervisor checks the
+policy's action but never checks its own override against the hazard.
+This split was chosen after seeing the data and is reported as such.
