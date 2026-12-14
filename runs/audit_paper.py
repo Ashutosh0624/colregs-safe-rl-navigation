@@ -161,4 +161,23 @@ for _ in range(300):
     s = m.step(s, 35.0); it.step(DT); dmin = min(dmin, it.distance_to(s.x, s.y))
 check("5 L head-on full rudder", f"only {dmin:.2f}~$L$ at the closest point")
 
+# ── Z3 timings (laptop runs; only where those files exist) ────
+lap = [os.path.join(REPO, "runs", f) for f in ("round1_training_laptop.json", "round1_corrected_laptop.json")]
+if all(os.path.exists(f) for f in lap):
+    tr_, co_ = (json.load(open(f))["conditions"] for f in lap)
+    names = ("off", "on", "on_lag3", "on_lag10")
+    means, p99s = [], []
+    for plant, src in (("Training-time", tr_), ("Corrected    ", co_)):
+        for c in names:
+            m_, q_ = src[c]["overhead_ms_mean"], src[c]["overhead_ms_p99"]
+            means.append(m_); p99s.append(q_)
+            check(f"Table 2 Z3 {plant.strip()} {c}", f"{m_:.2f} / {q_:.2f}")
+    check("Z3 text round 1", f"{min(means):.2f}--{max(means):.2f}")
+    r2 = [J("runs/" + f)["conditions"]["on"]["overhead_ms_mean"] for f in
+          ("C2_uniform.json", "C3_uniform.json", "C4_uniform.json",
+           "C2_stratified.json", "C3_stratified.json", "C4_stratified.json")]
+    check("Z3 text round 2", f"Z3 took {min(r2):.2f}--{max(r2):.2f}")
+else:
+    print("SKIP Z3 timing checks: laptop round-1 JSONs not found (run on the laptop)")
+
 print(f"\n{sum(results)}/{len(results)} checks passed")
