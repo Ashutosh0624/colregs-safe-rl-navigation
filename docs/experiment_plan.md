@@ -103,3 +103,14 @@ keeps that passing; the supervisor's fixed +20 deg starboard override
 turns own ship across the intruder's bow. The supervisor checks the
 policy's action but never checks its own override against the hazard.
 This split was chosen after seeing the data and is reported as such.
+
+## Decisions (14 Dec 2026, after results)
+
+- Plant: stay on the training-time plant for this paper. Plant issues
+  (rudder inflow, rudder rate about 13x slower than Deraj et al.,
+  turning diameter 0.44 L vs 2.97 L) are reported as limitations;
+  fixing them and retraining is the follow-up.
+- C3 parameters stay as fixed before the runs; no tuning on these results.
+  R_ACT = 10 L came from one head-on manoeuvre test, not a sweep.
+- Head-on override finding is reported as an exploratory finding; a
+  supervisor that checks its own override (C3b) is future work.
