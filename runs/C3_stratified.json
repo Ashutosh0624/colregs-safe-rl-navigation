@@ -7,7 +7,7 @@
   "lags": [
    0
   ],
-  "workers": 2,
+  "workers": 8,
   "seed0": 20000,
   "out": "runs/C3_stratified.json",
   "plant": "training",
@@ -71,12 +71,12 @@
    "collision_upper95": 0.13318849424629184,
    "near_miss_lt2L": 106,
    "near_miss_rate": 0.35333333333333333,
-   "min_sep_median": 2.5099571166439847,
+   "min_sep_median": 2.509957132522778,
    "verifier_checks": 8992,
    "would_block_steps": 2606,
    "blocked_steps": 2606,
-   "overhead_ms_mean": 0.9971269582971959,
-   "overhead_ms_p99": 1.56945598007269,
+   "overhead_ms_mean": 0.7228392681785816,
+   "overhead_ms_p99": 1.227989289618563,
    "by_first_encounter": {
     "CROSSING": {
      "n": 16,

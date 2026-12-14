@@ -7,7 +7,7 @@
   "lags": [
    0
   ],
-  "workers": 2,
+  "workers": 8,
   "seed0": 20000,
   "out": "runs/C0_C1_stratified.json",
   "plant": "training",
@@ -61,12 +61,12 @@
    "collision_upper95": 0.24180637257486587,
    "near_miss_lt2L": 220,
    "near_miss_rate": 0.7333333333333333,
-   "min_sep_median": 1.1476974469112489,
+   "min_sep_median": 1.1476974983704151,
    "verifier_checks": 5369,
    "would_block_steps": 2193,
    "blocked_steps": 0,
-   "overhead_ms_mean": 1.7411023790281648,
-   "overhead_ms_p99": 3.2280210800035944,
+   "overhead_ms_mean": 1.2049191329128395,
+   "overhead_ms_p99": 2.0271496305940646,
    "by_first_encounter": {
     "CROSSING": {
      "n": 117,
@@ -786,7 +786,7 @@
      "seed": 20030,
      "success": false,
      "collision": true,
-     "min_d": 0.2428,
+     "min_d": 0.2429,
      "enc": "OVERTAKING",
      "blocked": 0,
      "checks": 23
@@ -3099,7 +3099,7 @@
      "seed": 20287,
      "success": false,
      "collision": true,
-     "min_d": 0.2513,
+     "min_d": 0.2512,
      "enc": "CROSSING",
      "blocked": 0,
      "checks": 9
@@ -3259,12 +3259,12 @@
    "collision_upper95": 0.25241839294135443,
    "near_miss_lt2L": 231,
    "near_miss_rate": 0.77,
-   "min_sep_median": 1.066809802080705,
+   "min_sep_median": 1.066809839561698,
    "verifier_checks": 5473,
    "would_block_steps": 2228,
    "blocked_steps": 2228,
-   "overhead_ms_mean": 1.7496869259995471,
-   "overhead_ms_p99": 3.268797360060488,
+   "overhead_ms_mean": 1.3013503608390955,
+   "overhead_ms_p99": 2.2922930790809914,
    "by_first_encounter": {
     "CROSSING": {
      "n": 117,

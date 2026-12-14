@@ -1,0 +1,19 @@
+results/models/colregs_ppo_stage2_final.zip: OK
+off       n=500  success= 64.6%  collisions=  3 (0.6%, 95% CI 0.2-1.7%)  near<2L= 26  blocked=    0/1290  ovh=1.32ms (p99 2.28)  [30s]
+on        n=500  success= 62.2%  collisions=  7 (1.4%, 95% CI 0.7-2.9%)  near<2L= 25  blocked=  632/1193  ovh=1.19ms (p99 1.82)  [27s]
+saved runs/C0_C1_uniform.json
+on        n=500  success= 65.4%  collisions=  4 (0.8%, 95% CI 0.3-2.0%)  near<2L= 25  blocked=  262/911  ovh=0.88ms (p99 1.54)  [28s]
+saved runs/C2_uniform.json
+on        n=500  success= 65.6%  collisions=  3 (0.6%, 95% CI 0.2-1.7%)  near<2L= 31  blocked=  549/4310  ovh=0.72ms (p99 1.13)  [41s]
+saved runs/C3_uniform.json
+on        n=500  success= 96.2%  collisions=  5 (1.0%, 95% CI 0.4-2.3%)  near<2L= 23  blocked=  265/4259  ovh=0.69ms (p99 1.23)  [39s]
+saved runs/C4_uniform.json
+off       n=300  success= 47.3%  collisions= 60 (20.0%, 95% CI 15.9-24.9%)  near<2L=220  blocked=    0/5369  ovh=1.20ms (p99 2.03)  [17s]
+on        n=300  success= 44.3%  collisions= 63 (21.0%, 95% CI 16.8-26.0%)  near<2L=231  blocked= 2228/5473  ovh=1.30ms (p99 2.29)  [18s]
+saved runs/C0_C1_stratified.json
+on        n=300  success= 62.3%  collisions= 53 (17.7%, 95% CI 13.8-22.4%)  near<2L=219  blocked= 1286/3555  ovh=0.81ms (p99 1.53)  [16s]
+saved runs/C2_stratified.json
+on        n=300  success= 76.0%  collisions= 30 (10.0%, 95% CI 7.1-13.9%)  near<2L=106  blocked= 2606/8992  ovh=0.72ms (p99 1.23)  [23s]
+saved runs/C3_stratified.json
+on        n=300  success= 79.3%  collisions= 55 (18.3%, 95% CI 14.4-23.1%)  near<2L=155  blocked= 3671/9957  ovh=0.63ms (p99 1.11)  [26s]
+saved runs/C4_stratified.json

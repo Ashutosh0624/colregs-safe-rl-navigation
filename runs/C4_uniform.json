@@ -7,7 +7,7 @@
   "lags": [
    0
   ],
-  "workers": 2,
+  "workers": 8,
   "seed0": 10000,
   "out": "runs/C4_uniform.json",
   "plant": "training",
@@ -75,8 +75,8 @@
    "verifier_checks": 4259,
    "would_block_steps": 265,
    "blocked_steps": 265,
-   "overhead_ms_mean": 1.0700960561139925,
-   "overhead_ms_p99": 1.8048327000406061,
+   "overhead_ms_mean": 0.6896185512650602,
+   "overhead_ms_p99": 1.229918238823302,
    "by_first_encounter": {
     "CROSSING": {
      "n": 18,

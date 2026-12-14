@@ -7,7 +7,7 @@
   "lags": [
    0
   ],
-  "workers": 2,
+  "workers": 8,
   "seed0": 10000,
   "out": "runs/C2_uniform.json",
   "plant": "training",
@@ -71,12 +71,12 @@
    "collision_upper95": 0.018212851796106527,
    "near_miss_lt2L": 25,
    "near_miss_rate": 0.05,
-   "min_sep_median": 9.93128252420698,
+   "min_sep_median": 9.931282443444168,
    "verifier_checks": 911,
    "would_block_steps": 262,
    "blocked_steps": 262,
-   "overhead_ms_mean": 1.3742190614711556,
-   "overhead_ms_p99": 2.7166637999812333,
+   "overhead_ms_mean": 0.8751102520157271,
+   "overhead_ms_p99": 1.5420705021824685,
    "by_first_encounter": {
     "CROSSING": {
      "n": 30,
@@ -4540,7 +4540,7 @@
      "seed": 10474,
      "success": false,
      "collision": false,
-     "min_d": 4.2691,
+     "min_d": 4.2686,
      "enc": "CROSSING",
      "blocked": 0,
      "checks": 6
