@@ -1,0 +1,72 @@
+# Experiment plan: supervisor fix (SaT-CPS 2027)
+
+Written 14 Dec 2026, before any of the runs below. Changes after this date
+are logged at the end with a reason.
+
+## Fixed inputs
+
+| Item | Value |
+|---|---|
+| Baseline code | tag `v0-diagnostic` = commit `fc8d34e` |
+| Policy | `results/models/colregs_ppo_stage2_final.zip` (not tracked) |
+| Policy SHA-256 | `28d8fb277ac0253818d9435ed817dd6a29480485ff4186e26639753e6dd099a3` |
+| Plant | training-time MMG (`MMGModel(rudder_inflow_fix=False)`), the plant the policy was trained on |
+| Policy mode | deterministic, no retraining in this round |
+| Uniform seed set | 500 episodes, seeds 10000-10499, `encounter_type="random"` (same as the paper) |
+| Stratified seed set | 300 episodes, 100 each of head-on, give-way crossing, overtaken, with initial geometry giving CPA in 0-2 L if neither ship manoeuvres |
+
+Before every run, check the policy hash. A run with a different hash is not
+part of this study.
+
+## Conditions
+
+| ID | Condition | Tests |
+|---|---|---|
+| C0 | Supervisor off | reference |
+| C1 | Supervisor `spec='v0'` (original) | reproduces the paper |
+| C2 | Supervisor `spec='v1'` (corrected direction and roles) | H1 |
+| C3 | `spec='v1'` plus CPA/TCPA separation check | H2 |
+| C4 | CPA rule controller, no RL | classical baseline |
+
+C1 on the uniform set must match `misc/ppo_oldmmg.json` ("on" row) exactly.
+If it does not, stop and find out why before running anything else.
+
+## Hypotheses
+
+- **H1.** Under C2, at least 95% of executed rudder steps in give-way
+  head-on and crossing situations (|delta| > 5 deg) are starboard turns.
+- **H2.** Collisions per close encounter (min separation < 5 L) are lower
+  under C3 than under C0.
+- **H3 (expected null).** Collisions per close encounter under C2 do not
+  differ from C0, since v1 still constrains only the direction of the turn.
+
+## Metrics
+
+Primary: collisions per close encounter.
+Secondary: waypoint success, near misses (< 2 L), override rate, starboard
+fraction in give-way situations, Z3 time per check (mean, p99).
+
+## Statistics
+
+- Proportions: Wilson 95% intervals; zero counts: one-sided Clopper-Pearson.
+- Success, C_k vs C0 on the same seeds: McNemar exact test (paired).
+- Collisions: Fisher exact test.
+- Several comparisons against C0: Holm-Bonferroni at family alpha = 0.05.
+- Starboard fraction: report the fraction with its Wilson interval, not
+  only a p-value.
+
+## Known limitations recorded before the runs
+
+- Rudder dynamics: `TR = 1.0` and `DELTA_DOT_MAX = 5` deg per
+  non-dimensional time, against `T_rud = 0.1` and 5 deg/s
+  (about 93 deg per non-dimensional time) in Deraj et al.'s code. The
+  rudder takes about 140 s to reach 35 deg instead of about 11 s.
+  The policy was trained with this rudder, so this round keeps it.
+  Decision on reporting vs. retraining: pending.
+- Supervisor activation range 5 L: a correct starboard turn started at
+  5 L does not avoid a head-on collision on this plant
+  (`test_direction_only_rules_do_not_guarantee_separation`).
+
+## Change log
+
+(none yet)
